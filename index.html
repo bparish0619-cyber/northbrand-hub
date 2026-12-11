@@ -4,17 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Northbrand Aperture: the index of Northbrand Collective pages, Abilene, Texas.">
-<title>Northbrand Aperture</title>
+<meta name="description" content="Northbrand Collective: the index of the Collective's pages and projects, Abilene, Texas.">
+<title>Northbrand Collective</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   NORTHBRAND HUB · candidate v4, hand-built 2026-11-27
-   v4: liquid glass maximized, motion thesis per Impeccable
-   (focal moment = the lens hero; everything else explains state).
+   NORTHBRAND HUB · round two, LIVE 2026-12-10 (shipped to
+   northbrand.net after Brandon approved the preview with one change:
+   the footer's Navigate column removed; see the footer CSS note).
+   Base: the current live hub (candidate v4 plus the round one 21st
+   adaptations, which went live 2026-12-06). Round one applied the
+   Unslop polish fixes (see ../unslop-audit-2026-12-06.md) and adapted
+   Hero Section Dark (gold wash behind the masthead, the frame
+   caption as a glass pill) and Glass Card (polished inner edge
+   ring, layered shadow, refractive rim on the flagship panel).
+   Round two adapts two more 21st.dev components: Glide Pill Tabs
+   (the plate switcher above the index) and Minimal Two-Column
+   Footer (the footer brand block and bar; its Navigate column was
+   cut at go-live). See
+   ../round-two-build-note-2026-12-10.md for what was taken,
+   adapted, and rejected in each.
    One layout system, one motion system, page-wide.
    CHANGE-ME values are marked: palette seed, spacing, speeds.
    ============================================================ */
@@ -146,7 +158,7 @@
   .topnav { display: flex; gap: var(--s3); margin-left: auto; }
   .topnav a {
     font-size: 13.5px; color: var(--paper-dim); text-decoration: none;
-    padding: 6px 2px; position: relative; white-space: nowrap;
+    padding: 8px 4px; position: relative; white-space: nowrap;
     transition: color var(--dur-ui) var(--ease-out);
   }
   .topnav a::after {
@@ -183,6 +195,9 @@
   .hero-shade {
     position: absolute; inset: 0; z-index: -1;
     background:
+      /* 21st hero wash, adapted: the component's soft radial glow above
+         the headline, in the house gold instead of its purple */
+      radial-gradient(58% 44% at 50% -6%, oklch(from var(--gold) l c h / 0.16), transparent 70%),
       linear-gradient(180deg, oklch(from var(--ink) l c h / 0.52), oklch(from var(--ink) l c h / 0.18) 42%, oklch(from var(--ink) l c h / 0.88) 96%),
       radial-gradient(90% 60% at 50% 38%, transparent 40%, oklch(from var(--ink) l c h / 0.42));
   }
@@ -215,6 +230,7 @@
 
   /* Flagship panel: the same tinted glass as the bar and the index */
   .flagship {
+    position: relative;
     margin: var(--s6) auto 0; max-width: 680px; text-align: left;
     background: var(--glass);
     backdrop-filter: blur(20px) saturate(1.35);
@@ -230,13 +246,24 @@
   .btn {
     display: inline-block; background: var(--gold); color: var(--ink);
     font-weight: 600; font-size: 15px; text-decoration: none;
-    padding: 12px 22px; border-radius: var(--r-pill);
-    transition: transform var(--dur-ui) var(--ease-out), background var(--dur-ui) var(--ease-out);
+    padding: 12px 24px; border-radius: var(--r-pill);
+    transition: background var(--dur-ui) var(--ease-out);
   }
-  .btn:hover, .btn:focus-visible { background: var(--gold-bright); transform: translateY(-1px); }
+  /* Unslop fix (audit 19): hover changes color only, per DNA section 10 */
+  .btn:hover, .btn:focus-visible { background: var(--gold-bright); }
   .flagship .domain { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--paper-faint); }
+  /* 21st hero badge, adapted: the component's title pill becomes the
+     frame caption, a quiet glass pill under the flagship panel */
   .frame-note {
-    text-align: center; margin-top: var(--s3);
+    display: flex; justify-content: center; margin-top: var(--s3);
+  }
+  .frame-note span {
+    padding: 8px 16px; border-radius: var(--r-pill);
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(1.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.35);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07);
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em;
     text-transform: uppercase; color: var(--paper-faint);
   }
@@ -261,7 +288,45 @@
   </div>
 </header>
 
+<!-- WHAT'S NEW TICKER (prototype 2026-12-06): newest changes across the Collective, scrolling.
+     CHANGE-ME: the hub data pass rewrites the three items in BOTH groups (the second is the loop duplicate). -->
+<div class="ticker" role="region" aria-label="What's new across the Collective">
+  <span class="ticker-label">What's new</span>
+  <div class="ticker-view">
+    <div class="ticker-track">
+      <span class="tk-group">
+      <a class="tk-item" href="https://cfbsaga.northbrand.net"><span class="tk-date">Dec 6</span><span><strong>CFB Saga</strong>: weekly Sagarin ratings refreshed</span></a>
+      <span class="tk-sep" aria-hidden="true">·</span>
+      <a class="tk-item" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 6</span><span><strong>Wylie Colorguard Digest</strong>: NTCA Clinic day, schedule posted</span></a>
+      <span class="tk-sep" aria-hidden="true">·</span>
+      <a class="tk-item" href="https://weekend.northbrand.net"><span class="tk-date">Dec 4</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
+      <span class="tk-sep" aria-hidden="true">·</span>
+      </span>
+      <span class="tk-group tk-dup" aria-hidden="true">
+      <a class="tk-item" tabindex="-1" href="https://cfbsaga.northbrand.net"><span class="tk-date">Dec 6</span><span><strong>CFB Saga</strong>: weekly Sagarin ratings refreshed</span></a>
+      <span class="tk-sep" aria-hidden="true">·</span>
+      <a class="tk-item" tabindex="-1" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 6</span><span><strong>Wylie Colorguard Digest</strong>: NTCA Clinic day, schedule posted</span></a>
+      <span class="tk-sep" aria-hidden="true">·</span>
+      <a class="tk-item" tabindex="-1" href="https://weekend.northbrand.net"><span class="tk-date">Dec 4</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
+      <span class="tk-sep" aria-hidden="true">·</span>
+      </span>
+    </div>
+  </div>
+</div>
+
 <section class="hero" id="photography">
+  <!-- Glass Card refraction filter (21st, adapted): the flagship rim samples
+       this displacement. Only Chromium composites it in backdrop-filter;
+       everywhere else the @supports gate keeps the plain rim. -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0">
+    <defs>
+      <filter id="glass-rim" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.024" numOctaves="2" seed="7" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="1.4" result="soft"/>
+        <feDisplacementMap in="SourceGraphic" in2="soft" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
   <div class="hero-media">
     <img id="hero-poster" src="aperture-hero.jpg" alt="Royal Street, New Orleans, photographed in black and white">
     <!-- Three.js canvas is inserted here by the script at the bottom -->
@@ -298,7 +363,7 @@
         <span class="domain">northbrandaperture.net</span>
       </div>
     </article>
-    <p class="frame-note">Frame 01 · Royal Street, New Orleans</p>
+    <p class="frame-note"><span>Frame 01 · Royal Street, New Orleans</span></p>
   </div>
 </section>
 
@@ -310,29 +375,55 @@
   .index-head { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s3); }
   .index-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 520; }
 
-  /* Plate switcher: the label sits above the bar, the bar never clips it.
-     Pills share one height, one padding, one type size. */
-  .switcher-label { margin-bottom: var(--s1); }
-  .switcher {
-    display: flex; gap: var(--s1); padding: 6px;
+  /* Plate switcher (21st Glide Pill Tabs, adapted): a glass track of tabs
+     where a solid gold indicator glides behind the chosen tab and a faint
+     gold wash glides behind the hovered or focused one. The source is a
+     React component in light-dark() neutrals; here it is hand-rolled in
+     the hub tokens: the indicator takes the house button pairing (gold
+     fill, ink text), the track takes the hub glass and hairline.
+     CHANGE-ME: glide speed below; tab labels and targets live in the
+     markup (data-filter on each button, data-plate on each section). */
+  .pillnav {
+    position: relative; display: flex; gap: 4px;
+    width: fit-content; max-width: 100%;
+    overflow-x: auto; scrollbar-width: none;
+    padding: 4px;
     background: var(--glass);
     backdrop-filter: blur(20px) saturate(1.35);
     -webkit-backdrop-filter: blur(20px) saturate(1.35);
     border: 1px solid var(--hairline); border-radius: var(--r-pill);
-    overflow-x: auto; scrollbar-width: none;
     box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
   }
-  .switcher::-webkit-scrollbar { display: none; }
-  .switcher button {
-    flex: 1 0 auto; appearance: none; border: 0; cursor: pointer;
-    font-family: var(--font-ui); font-size: 14px; font-weight: 500;
-    color: var(--paper-dim); background: transparent;
-    padding: 10px 18px; border-radius: var(--r-pill); white-space: nowrap;
-    transition: color var(--dur-ui) var(--ease-out), background var(--dur-ui) var(--ease-out);
+  .pillnav::-webkit-scrollbar { display: none; }
+  .pillnav .pill-ind, .pillnav .pill-glide {
+    position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: 0;
+    border-radius: var(--r-pill); pointer-events: none; opacity: 0;
   }
-  .switcher button:hover { color: var(--paper); }
-  .switcher button[aria-pressed="true"] { background: var(--gold); color: var(--ink); font-weight: 600; }
-  .switcher button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  /* The selection glides on transform and width only. 280ms stays inside
+     the DNA 300ms ceiling; the source used 380ms. CHANGE-ME: glide speed */
+  .pillnav .pill-ind {
+    background: var(--gold);
+    transition: transform 280ms var(--ease-inout), width 280ms var(--ease-inout), opacity 160ms var(--ease-out);
+  }
+  .pillnav .pill-glide {
+    background: oklch(from var(--gold) l c h / 0.13);
+    transition: transform 240ms var(--ease-out), width 240ms var(--ease-out), opacity 160ms var(--ease-out);
+  }
+  .pillnav .pill-ind.on, .pillnav .pill-glide.on { opacity: 1; }
+  .pillnav button {
+    position: relative; z-index: 1; flex: none;
+    min-height: 44px; padding: 0 18px; /* DNA section 8: pill tap targets run at least 44px tall */
+    border: 0; border-radius: var(--r-pill); background: transparent; cursor: pointer;
+    font-family: var(--font-ui); font-size: 14px; font-weight: 500; white-space: nowrap;
+    color: var(--paper-dim);
+    transition: color var(--dur-ui) var(--ease-out);
+  }
+  .pillnav button:hover { color: var(--paper); }
+  .pillnav button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+  .pillnav button[aria-selected="true"]:hover { color: var(--ink); }
+  .pillnav button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
+  /* The switcher hides the plates it filters out */
+  .plate[hidden] { display: none; }
 
   /* Plate panels: identical padding, identical header grid, every time */
   .plate {
@@ -344,7 +435,6 @@
     box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 18px 44px oklch(0 0 0 / 0.32);
     padding: var(--s3) var(--s3) var(--s2);
   }
-  .plate[hidden] { display: none; }
   .plate-head {
     display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--s2);
     padding-bottom: var(--s2); border-bottom: 1px solid var(--hairline);
@@ -374,13 +464,81 @@
     font-family: var(--font-display); font-size: clamp(21px, 3.4vw, 26px);
     font-weight: 520; line-height: 1.15; letter-spacing: -0.005em;
   }
-  .entry p { color: var(--paper-dim); font-size: 15px; line-height: 1.45; margin-top: 5px; max-width: 56ch; }
+  .entry p { color: var(--paper-dim); font-size: 15px; line-height: 1.45; margin-top: 4px; max-width: 56ch; }
   .entry .url {
-    display: block; margin-top: 7px;
+    display: block; margin-top: 8px;
     font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.26em;
-    text-transform: uppercase; color: var(--gold-deep);
+    /* Unslop fix (audit 14): gold-deep measured about 4.1 to 1 at 11px on
+       ink; gold clears AA at about 7 to 1 and is the hover color already */
+    text-transform: uppercase; color: var(--gold);
     transition: color var(--dur-ui) var(--ease-out);
   }
+
+  /* Status line under each entry (prototype 2026-12-06).
+     CHANGE-ME: the hub data pass rewrites these lines; keep them one short fact. */
+  .entry .status {
+    display: flex; align-items: center; gap: 8px; margin-top: 8px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--paper-faint);
+  }
+  .entry .status .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+  .entry .status.standing .dot { background: transparent; border: 1px solid var(--paper-faint); width: 5px; height: 5px; }
+
+  /* What's New ticker (prototype 2026-12-06): scrolling band under the top bar.
+     CHANGE-ME: the hub data pass rewrites the three items; the second group is a loop duplicate. */
+  .ticker { display: flex; align-items: stretch; background: var(--ink-2); border-bottom: 1px solid var(--hairline); }
+  .ticker-label { flex: none; display: flex; align-items: center; padding: 8px 16px; background: var(--gold); color: var(--ink); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+  .ticker-view { flex: 1; display: flex; align-items: center; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+  .ticker-track { display: flex; width: max-content; white-space: nowrap; animation: ticker-scroll 55s linear infinite; }
+  .tk-group { display: flex; align-items: center; }
+  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+  .tk-item { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px; color: var(--paper-dim); font-size: 13.5px; text-decoration: none; }
+  .tk-item strong { color: var(--paper); font-weight: 600; }
+  .tk-date { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .tk-sep { color: var(--gold-deep); padding: 0 4px; }
+  @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .ticker-view { overflow-x: auto; }
+    .tk-dup { display: none; }
+  }
+
+  /* Footer socials (prototype 2026-12-06): minimal icons, quiet until
+     hover. Round two moves them into the footer bar, beside the lockup. */
+  .socials { display: flex; gap: var(--s1); }
+  .socials a { color: var(--paper-faint); display: inline-flex; padding: 8px; border-radius: 10px; transition: color var(--dur-ui) var(--ease-out); }
+  .socials a:hover, .socials a:focus-visible { color: var(--gold); }
+  .socials a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  .socials svg { width: 19px; height: 19px; display: block; }
+
+  /* Today in Abilene (prototype 2026-12-06): one glance under the hero.
+     CHANGE-ME: the morning data pass rewrites the cells daily. */
+  .today { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2); padding-top: var(--s5); }
+  .today-cell {
+    display: block; text-decoration: none; padding: var(--s3);
+    background: var(--glass); border: 1px solid var(--hairline); border-radius: var(--r-lg);
+    backdrop-filter: blur(20px) saturate(1.35); -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  }
+  .today-label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); }
+  .today-main { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 540; line-height: 1.25; margin-top: 8px; color: var(--paper); }
+  .today-sub { display: block; font-size: 13.5px; color: var(--paper-dim); margin-top: 4px; line-height: 1.45; }
+  .today-cell:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  /* Phones (Brandon, 2026-12-06): the two cells stay side by side and
+     tighten to fit instead of stacking. CHANGE-ME: the fit math lives
+     here. At a 390px viewport the wrap is 350, so each cell's content
+     box is 137px (8 gap, 16 padding, 1 border per side); the longest
+     value, "High 62° · Low 36°", measures 131px in Fraunces 540 at
+     15px, so 15px is the value size on phones. At 384px and under it
+     steps to 13.5px (118px), which holds down to a 360px viewport. */
+  @media (max-width: 640px) {
+    .today { gap: var(--s1); }
+    .today-cell { padding: var(--s2); }
+    .today-main { font-size: 15px; }
+  }
+  @media (max-width: 384px) {
+    .today-main { font-size: 13.5px; }
+  }
+
   .entry .arrow {
     font-size: 19px; color: var(--paper-faint); justify-self: end;
     transition: transform var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
@@ -404,19 +562,46 @@
     /* Index head stacks on phones: eyebrow on its own line, never wrapped */
     .index-head { flex-direction: column; align-items: flex-start; gap: var(--s1); }
     .index-head .eyebrow { white-space: nowrap; }
-    /* Switcher pills tighten so the first plates stay readable, edge fades */
-    .switcher { -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
-    .switcher button { padding: 10px 14px; font-size: 13.5px; }
   }
 }
 
 /* ---------- FOOTER ---------- */
 @layer layout {
-  footer { padding: var(--s6) 0 var(--s8); text-align: center; }
-  footer .colophon { font-family: var(--font-display); font-style: italic; font-size: 17px; color: var(--paper-dim); }
-  footer .lockup { margin-top: var(--s2); font-size: 13.5px; color: var(--paper-faint); }
+  footer { padding: var(--s6) 0 var(--s8); }
+  /* Footer (21st Minimal Two-Column Footer, adapted): a brand block,
+     then a hairline bar carrying the lockup and the socials. The source
+     is a React and Tailwind footer for a template shop. NOT taken: its
+     tagline paragraph and author credit (DESIGN.md allows no descriptive
+     paragraph in or above the footer), its logo image (the hub wordmark
+     is type, not a picture), and its Geneva line (the colophon states
+     the place, once). CHANGE-ME (2026-12-10, Brandon's call at go-live):
+     the source's second column, a Navigate list mirroring the top bar
+     anchors, was removed before shipping; the top bar already carries
+     those anchors, so the footer is one brand block over the bar. If a
+     second column ever returns, restore a flex row on .foot-cols. */
+  .foot-cols {
+    display: block;
+  }
+  .foot-wordmark {
+    font-family: var(--font-display); font-size: 22px; font-weight: 560;
+    text-decoration: none; white-space: nowrap;
+  }
+  .foot-wordmark em { font-style: normal; color: var(--gold); }
+  /* Unslop fix (audit 6): the colophon is a place line, not emphasis; roman, not italic */
+  footer .colophon { font-family: var(--font-display); font-size: 17px; color: var(--paper-dim); margin-top: var(--s1); }
+  footer .lockup a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-radius: 4px; }
+  .foot-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--s2); flex-wrap: wrap;
+    margin-top: var(--s4); padding-top: var(--s3);
+    border-top: 1px solid var(--hairline);
+  }
+  footer .lockup { font-size: 13.5px; color: var(--paper-faint); }
   footer .lockup a { color: var(--gold); text-decoration: none; }
   footer .lockup a:hover { text-decoration: underline; }
+  @media (max-width: 560px) {
+    .foot-bar { flex-direction: column; align-items: flex-start; }
+  }
 }
 
 /* ---------- V4 LIQUID GLASS: one glass recipe, deepened everywhere ----
@@ -425,37 +610,63 @@
    a specular top highlight, a soft offset shadow, and a light pool that
    follows the pointer (--mx / --my set by the script, pointer-fine only). */
 @layer overrides {
-  .topbar, .flagship, .plate, .switcher {
+  .topbar, .flagship, .plate, .today-cell {
     backdrop-filter: blur(22px) saturate(1.45);
     -webkit-backdrop-filter: blur(22px) saturate(1.45);
     background-image: radial-gradient(460px circle at var(--mx, 50%) var(--my, -20%), oklch(1 0 0 / 0.075), transparent 65%);
   }
-  .plate, .switcher { border-color: var(--glass-edge); }
+  .plate { border-color: var(--glass-edge); }
+  /* 21st Glass Card, adapted: its polished inner edge ring (a bright top
+     line, a hairline ring, a lit lower edge) and its layered soft shadow
+     join the hub glass. The card's hover lift is NOT taken: DNA section
+     10 forbids movement on hover. Its cyan and magenta chromatic rim is
+     NOT taken: no new hues (DESIGN.md section 2). */
   .plate {
     box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 0.08),
+      inset 0 1px 0 oklch(1 0 0 / 0.14),
+      inset 0 0 0 1px oklch(1 0 0 / 0.05),
+      inset 0 -1px 0 oklch(1 0 0 / 0.06),
       inset 0 -1px 0 oklch(0 0 0 / 0.25),
+      0 26px 60px -26px oklch(0 0 0 / 0.55),
       0 24px 54px oklch(0 0 0 / 0.38);
+  }
+  .today-cell {
+    /* Detector pass: the glance row keeps the inner ring and one tight,
+       soft shadow layer. The wide 60px layer stays on the plates and the
+       flagship, the panels that earn it. */
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.14),
+      inset 0 0 0 1px oklch(1 0 0 / 0.05),
+      inset 0 -1px 0 oklch(1 0 0 / 0.06),
+      0 10px 26px -18px oklch(0 0 0 / 0.45);
   }
   .flagship {
     box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 0.09),
+      inset 0 1px 0 oklch(1 0 0 / 0.16),
+      inset 0 0 0 1px oklch(1 0 0 / 0.06),
+      inset 0 -1px 0 oklch(1 0 0 / 0.07),
       inset 0 -1px 0 oklch(0 0 0 / 0.25),
       0 30px 70px oklch(0 0 0 / 0.46);
   }
-  /* Switcher: a gold pill that GLIDES to the active plate (JS positions it;
-     without JS the v3 pressed-button fill above still applies) */
-  .switcher { position: relative; }
-  .switcher .pill-ind {
-    position: absolute; top: 6px; left: 0; height: calc(100% - 12px); width: 0;
-    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-    border-radius: var(--r-pill); opacity: 0; pointer-events: none;
-    box-shadow: 0 4px 16px oklch(from var(--gold) l c h / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.35);
-    transition: transform 380ms var(--ease-out), width 380ms var(--ease-out), opacity 200ms var(--ease-out);
+  /* The refractive rim: a 12px ring at the flagship's edge whose backdrop
+     is displaced by the SVG filter in the hero markup, so the photograph
+     visibly bends at the rim. Chromium composites an SVG filter inside
+     backdrop-filter; the @supports gate below means every other engine
+     simply never paints this layer and keeps the plain rim above. */
+  @supports (backdrop-filter: url("#glass-rim")) or (-webkit-backdrop-filter: url("#glass-rim")) {
+    .flagship::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      padding: 12px; box-sizing: border-box; pointer-events: none;
+      -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+      -webkit-mask-clip: content-box, border-box;
+      -webkit-mask-composite: xor;
+      mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+      mask-clip: content-box, border-box;
+      mask-composite: exclude;
+      backdrop-filter: url("#glass-rim") blur(1px) saturate(1.6) brightness(1.06);
+      -webkit-backdrop-filter: url("#glass-rim") blur(1px) saturate(1.6) brightness(1.06);
+    }
   }
-  .switcher.enhanced .pill-ind { opacity: 1; }
-  .switcher.enhanced button { position: relative; z-index: 1; }
-  .switcher.enhanced button[aria-pressed="true"] { background: transparent; }
   /* Hero masthead drifts up and settles back as you scroll past (progressive) */
   @supports (animation-timeline: scroll()) {
     .hero-in { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 62vh; }
@@ -484,15 +695,6 @@
     html.js .reveal.in { animation: none; }  /* observer path wins once fired */
     @keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
   }
-  /* Plate switching crossfade (JS also uses startViewTransition when present) */
-  .plate { transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); }
-  .plate.leaving { opacity: 0; transform: translateY(8px); }
-  /* Plate switches crossfade through a breath of blur, like focus pulling */
-  ::view-transition-old(root) { animation: vt-out 300ms var(--ease-out) both; }
-  ::view-transition-new(root) { animation: vt-in 380ms var(--ease-out) both; }
-  @keyframes vt-out { to { opacity: 0; filter: blur(4px); } }
-  @keyframes vt-in { from { opacity: 0; filter: blur(4px); } }
-
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -502,22 +704,41 @@
 }
 </style>
 
+<!-- TODAY IN ABILENE (prototype 2026-12-06): one glance, rewritten daily by the morning data pass. -->
+<section class="today wrap reveal" aria-label="Today in Abilene">
+  <a class="today-cell" href="https://weather.northbrand.net">
+    <span class="today-label">Abilene now</span>
+    <span class="today-main">60° · Sunny</span>
+    <span class="today-sub">Wind NNW 18 mph, gusts to 29</span>
+  </a>
+  <a class="today-cell" href="https://weather.northbrand.net">
+    <span class="today-label">Today</span>
+    <span class="today-main">High 62° · Low 36°</span>
+    <span class="today-sub">Sunset 17:33 · no rain expected</span>
+  </a>
+</section>
+
 <main class="index wrap" id="index">
   <div class="index-head reveal">
     <p class="eyebrow">The index</p>
     <h2>Everything, in order</h2>
   </div>
 
-  <p class="eyebrow switcher-label reveal">Show</p>
-  <div class="switcher reveal" role="group" aria-label="Filter the index by plate">
+  <!-- Plate switcher (21st Glide Pill Tabs, adapted; see the pillnav CSS
+       and section 6 of the behaviour script). Choosing a plate filters the
+       index to that plate; All plates restores the full index.
+       CHANGE-ME: labels here; each button's data-filter must match a
+       section's data-plate below. -->
+  <div class="pillnav reveal" role="tablist" aria-label="Plates to show">
+    <span class="pill-glide" aria-hidden="true"></span>
     <span class="pill-ind" aria-hidden="true"></span>
-    <button type="button" data-filter="all" aria-pressed="true">All plates</button>
-    <button type="button" data-filter="everyday" aria-pressed="false">Plate I · Everyday</button>
-    <button type="button" data-filter="reference" aria-pressed="false">Plate II · Reference</button>
-    <button type="button" data-filter="private" aria-pressed="false">Plate III · Private</button>
+    <button type="button" role="tab" id="tab-all" data-filter="all" aria-selected="true">All plates</button>
+    <button type="button" role="tab" id="tab-everyday" data-filter="everyday" aria-selected="false" tabindex="-1">Everyday</button>
+    <button type="button" role="tab" id="tab-reference" data-filter="reference" aria-selected="false" tabindex="-1">Reference and tools</button>
+    <button type="button" role="tab" id="tab-private" data-filter="private" aria-selected="false" tabindex="-1">Behind the login</button>
   </div>
 
-  <section class="plate reveal" id="everyday" data-plate="everyday" aria-label="Plate I, Everyday boards">
+  <section class="plate reveal" id="everyday" data-plate="everyday" role="tabpanel" aria-labelledby="tab-everyday" aria-label="Plate I, Everyday boards">
     <header class="plate-head">
       <div class="ph-left"><span class="ph-title">Plate I</span><span class="ph-name">Everyday boards</span></div>
       <span class="ph-range">Nº 01 – 03</span>
@@ -525,22 +746,22 @@
     <p class="plate-note">Checked day to day.</p>
     <a class="entry reveal" style="--i:0" href="https://weather.northbrand.net">
       <span class="num">01</span>
-      <span><h3>Northbrand Weather</h3><p>Today, tonight, and the week ahead, without the noise.</p><span class="url">weather.northbrand.net</span></span>
+      <span><h3>Northbrand Weather</h3><p>Today, tonight, and the week ahead, without the noise.</p><span class="url">weather.northbrand.net</span><span class="status"><span class="dot"></span>Live conditions · updated through the day</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="entry reveal" style="--i:1" href="https://weekend.northbrand.net">
       <span class="num">02</span>
-      <span><h3>Abilene Weekend</h3><p>The week's events, shows, and pop-ups around Abilene.</p><span class="url">weekend.northbrand.net</span></span>
+      <span><h3>Abilene Weekend</h3><p>The week's events, shows, and pop-ups around Abilene.</p><span class="url">weekend.northbrand.net</span><span class="status"><span class="dot"></span>Updated Friday · 08:00</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="entry reveal" style="--i:2" href="https://colorguard.northbrand.net">
       <span class="num">03</span>
-      <span><h3>Wylie Colorguard Digest</h3><p>Schedules, deadlines, and need-to-know for the Wylie Pure Gold colorguard.</p><span class="url">colorguard.northbrand.net</span></span>
+      <span><h3>Wylie Colorguard Digest</h3><p>Schedules, deadlines, and need-to-know for the Wylie Pure Gold colorguard.</p><span class="url">colorguard.northbrand.net</span><span class="status"><span class="dot"></span>Updated today · 05:00</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </section>
 
-  <section class="plate reveal" id="reference" data-plate="reference" aria-label="Plate II, Reference and tools">
+  <section class="plate reveal" id="reference" data-plate="reference" role="tabpanel" aria-labelledby="tab-reference" aria-label="Plate II, Reference and tools">
     <header class="plate-head">
       <div class="ph-left"><span class="ph-title">Plate II</span><span class="ph-name">Reference and tools</span></div>
       <span class="ph-range">Nº 04 – 07</span>
@@ -548,27 +769,27 @@
     <p class="plate-note">For the occasional question.</p>
     <a class="entry reveal" style="--i:0" href="https://va.northbrand.net">
       <span class="num">04</span>
-      <span><h3>VA Health Care Quick Guide</h3><p>Priority groups, copays, urgent vs. emergency care, and the contacts that matter, in one page.</p><span class="url">va.northbrand.net</span></span>
+      <span><h3>VA Health Care Quick Guide</h3><p>Priority groups, copays, urgent vs. emergency care, and the contacts that matter, in one page.</p><span class="url">va.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing reference · 2026 figures</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="entry reveal" style="--i:1" href="https://cfbsaga.northbrand.net">
       <span class="num">05</span>
-      <span><h3>CFB Saga</h3><p>Jeff Sagarin's college football ratings for all 266 teams, with a matchup predictor.</p><span class="url">cfbsaga.northbrand.net</span></span>
+      <span><h3>CFB Saga</h3><p>Jeff Sagarin's college football ratings for all 266 teams, with a matchup predictor.</p><span class="url">cfbsaga.northbrand.net</span><span class="status"><span class="dot"></span>Updated today · 12:00</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="entry reveal" style="--i:2" href="https://retirement.northbrand.net">
       <span class="num">06</span>
-      <span><h3>Retirement Curator</h3><p>Retirement outcomes you can run yourself: simulations, 2026 tax-aware analysis, what-ifs.</p><span class="url">retirement.northbrand.net</span></span>
+      <span><h3>Retirement Curator</h3><p>Retirement outcomes you can run yourself: simulations, 2026 tax-aware analysis, what-ifs.</p><span class="url">retirement.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing tool · self-serve</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="entry reveal" style="--i:3" href="https://pdfcraft.northbrand.net">
       <span class="num">07</span>
-      <span><h3>PDFCraft</h3><p>Ninety-plus PDF tools that run entirely in your browser. Nothing you open leaves your machine.</p><span class="url">pdfcraft.northbrand.net</span></span>
+      <span><h3>PDFCraft</h3><p>Ninety-plus PDF tools that run entirely in your browser. Nothing you open leaves your machine.</p><span class="url">pdfcraft.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing tool</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </section>
 
-  <section class="plate reveal" id="private" data-plate="private" aria-label="Plate III, Behind the login">
+  <section class="plate reveal" id="private" data-plate="private" role="tabpanel" aria-labelledby="tab-private" aria-label="Plate III, Behind the login">
     <header class="plate-head">
       <div class="ph-left"><span class="ph-title">Plate III</span><span class="ph-name">Behind the login</span></div>
       <span class="ph-range">Nº 08 – 09</span>
@@ -576,28 +797,45 @@
     <p class="plate-note">Family pages. The addresses are public; the pages ask for a sign-in first.</p>
     <a class="entry reveal" style="--i:0" href="https://school.northbrand.net">
       <span class="num">08</span>
-      <span><h3>School Dashboard</h3><p>Grades, assignments, attendance, and the meal balance for the school year.</p><span class="url">school.northbrand.net</span></span>
+      <span><h3>School Dashboard</h3><p>Grades, assignments, attendance, and the meal balance for the school year.</p><span class="url">school.northbrand.net</span><span class="status"><span class="dot"></span>Sign-in required · updated today · 05:20</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="entry reveal" style="--i:1" href="https://energy.northbrand.net">
       <span class="num">09</span>
-      <span><h3>Home Energy</h3><p>Electricity, solar, and what it really costs to charge the Rivian.</p><span class="url">energy.northbrand.net</span></span>
+      <span><h3>Home Energy</h3><p>Electricity, solar, and what it really costs to charge the Rivian.</p><span class="url">energy.northbrand.net</span><span class="status"><span class="dot"></span>Sign-in required · updated today · 05:30</span></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </section>
 </main>
 
 <footer class="wrap">
-  <p class="colophon reveal">Abilene, Texas.</p>
-  <p class="lockup reveal">A Northbrand Collective project · <a href="https://northbrand.net">northbrand.net</a></p>
+  <!-- Footer (21st Minimal Two-Column Footer, adapted; see the footer
+       CSS). The brand block: the wordmark and the colophon. The bar
+       below carries the lockup (pinned wording, unchanged) and the
+       socials. Brandon removed the Navigate column 2026-12-10 before
+       go-live: the top bar already carries those anchors. -->
+  <div class="foot-cols reveal">
+    <div class="foot-brand">
+      <a class="foot-wordmark" href="#top">Northbrand <em>Collective</em></a>
+      <p class="colophon">Abilene, Texas.</p>
+    </div>
+  </div>
+  <div class="foot-bar reveal">
+  <p class="lockup">A Northbrand Collective project · <a href="https://northbrand.net">northbrand.net</a></p>
+  <div class="socials">
+    <a href="https://www.instagram.com/brondolfr.lo" aria-label="Brandon on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.7" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.threads.net/@brondolfr.lo" aria-label="Brandon on Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+  </div>
+  </div>
 </footer>
 
 <script>
 /* ============================================================
    HUB BEHAVIOUR
-   1. Abilene clock        4. Plate switcher (view transitions)
-   2. Reveal observer      5. Iris pointer parallax
-   3. Progress fallback    6. Three.js hero scene
+   1. Abilene clock        5. Liquid glass life
+   2. Reveal observer      6. Plate switcher (21st, adapted)
+   3. Progress fallback    7. Three.js hero scene
+   4. Iris pointer parallax
    ============================================================ */
 document.documentElement.classList.add('js');
 (function () {
@@ -640,39 +878,7 @@ document.documentElement.classList.add('js');
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
-  /* 4 · Plate switcher: filter plates with a view transition when the
-     browser offers one; otherwise a short fade through the .leaving class. */
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.switcher button'));
-  var plates = Array.prototype.slice.call(document.querySelectorAll('.plate'));
-  function applyFilter(name) {
-    plates.forEach(function (p) {
-      var show = name === 'all' || p.getAttribute('data-plate') === name;
-      if (show) {
-        p.hidden = false;
-        /* reveal the plate itself and its rows: a plate shown by filter
-           may never have crossed the observer (anchor jumps, fast taps) */
-        p.classList.add('in');
-        p.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-        p.classList.remove('leaving');
-      } else { p.hidden = true; }
-    });
-  }
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-      btn.setAttribute('aria-pressed', 'true');
-      var name = btn.getAttribute('data-filter');
-      if (document.startViewTransition && !reduced) {
-        document.startViewTransition(function () { applyFilter(name); });
-      } else if (!reduced) {
-        plates.forEach(function (p) { p.classList.add('leaving'); });
-        setTimeout(function () { applyFilter(name); }, 180);
-      } else { applyFilter(name); }
-      document.getElementById('index').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    });
-  });
-
-  /* 5 · Iris parallax: pointer position becomes --px / --py on the hero;
+  /* 4 · Iris parallax: pointer position becomes --px / --py on the hero;
      layers translate by different amounts (see CSS .par-a / .par-b). */
   var hero = document.querySelector('.hero');
   var fine = matchMedia('(pointer: fine)').matches;
@@ -684,47 +890,125 @@ document.documentElement.classList.add('js');
     });
   }
 
-  /* 5b · Liquid glass life: a light pool follows the pointer across every
-     glass surface (--mx / --my feed the specular gradient in the CSS),
-     the switcher pill glides to the active plate, and the gallery button
-     leans a few pixels toward the cursor. Pointer-fine devices only. */
-  var switcher = document.querySelector('.switcher');
-  var ind = document.querySelector('.pill-ind');
-  function moveInd(btn) {
-    if (!ind || !btn) return;
-    ind.style.width = btn.offsetWidth + 'px';
-    ind.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
-  }
-  if (switcher && ind && !reduced) {
-    switcher.classList.add('enhanced');
-    var place = function () { moveInd(switcher.querySelector('[aria-pressed="true"]')); };
-    addEventListener('resize', place);
-    addEventListener('load', place);
-    setTimeout(place, 350); /* after webfont swap settles the pill widths */
-    buttons.forEach(function (b) { b.addEventListener('click', function () { moveInd(b); }); });
-    place();
-  }
+  /* 5 · Liquid glass life: a light pool follows the pointer across every
+     glass surface (--mx / --my feed the specular gradient in the CSS).
+     Pointer-fine devices only. */
   if (fine && !reduced) {
-    document.querySelectorAll('.topbar, .flagship, .plate, .switcher').forEach(function (el) {
+    /* Glass Card adaptation: the today cells join the pointer-tracked
+       specular system the other glass surfaces already use */
+    document.querySelectorAll('.topbar, .flagship, .plate, .today-cell').forEach(function (el) {
       el.addEventListener('pointermove', function (ev) {
         var r = el.getBoundingClientRect();
         el.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
         el.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
       });
     });
-    var cta = document.querySelector('.btn');
-    if (cta) {
-      cta.style.transition = 'transform 260ms cubic-bezier(0.23, 1, 0.32, 1), background 240ms';
-      cta.addEventListener('pointermove', function (ev) {
-        var r = cta.getBoundingClientRect();
-        var dx = (ev.clientX - r.left) / r.width - 0.5, dy = (ev.clientY - r.top) / r.height - 0.5;
-        cta.style.transform = 'translate(' + (dx * 7).toFixed(1) + 'px,' + (dy * 5 - 1).toFixed(1) + 'px)';
-      });
-      cta.addEventListener('pointerleave', function () { cta.style.transform = ''; });
-    }
+    /* Unslop fix (audit 19): the gallery button's magnetic lean is gone.
+       Hover changes color only, per DNA section 10. */
   }
 
-  /* 6 · Three.js hero scene ----------------------------------------------
+  /* 6 · Plate switcher (21st Glide Pill Tabs, adapted from the React
+     source to vanilla): the gold indicator glides to the chosen tab, a
+     faint gold wash follows hover and focus, and choosing a plate
+     filters the index to that plate. The first placement is instant;
+     every change after it glides. Resizes and font loading re-place the
+     indicator without gliding, as in the source. Reduced motion is
+     covered twice over: the page-wide CSS caps every transition, and
+     the track scroll below drops its smooth behaviour. */
+  var pill = document.querySelector('.pillnav');
+  if (pill) {
+    var pillTabs = Array.prototype.slice.call(pill.querySelectorAll('button[data-filter]'));
+    var pillInd = pill.querySelector('.pill-ind');
+    var pillGlide = pill.querySelector('.pill-glide');
+    var pillPlaced = false;
+
+    var pillCurrent = function () {
+      return pillTabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || pillTabs[0];
+    };
+    /* Move a span behind a tab. animate=false snaps: first placement,
+       resizes, and the wash's first appearance (sliding in from wherever
+       it last sat would read as a glitch, per the source). */
+    var pillPlace = function (span, tab, animate) {
+      if (!animate) span.style.transition = 'none';
+      span.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+      span.style.width = tab.offsetWidth + 'px';
+      span.classList.add('on');
+      if (!animate) { void span.offsetWidth; span.style.transition = ''; }
+    };
+    var pillPlaceInd = function (animate) { pillPlace(pillInd, pillCurrent(), animate); };
+
+    /* The filter itself: every plate shows under All; otherwise only the
+       plate whose data-plate matches the chosen tab stays visible. */
+    var pillFilter = function (key) {
+      document.querySelectorAll('.plate[data-plate]').forEach(function (plate) {
+        plate.hidden = key !== 'all' && plate.getAttribute('data-plate') !== key;
+      });
+    };
+    var pillSelect = function (tab, focusIt) {
+      pillTabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      pillPlaceInd(pillPlaced);
+      pillPlaced = true;
+      pillFilter(tab.getAttribute('data-filter'));
+      /* Keep the chosen tab in view inside the track on narrow screens:
+         horizontal only, so the page itself never jumps (source behaviour). */
+      var left = tab.offsetLeft - 24, right = tab.offsetLeft + tab.offsetWidth + 24;
+      if (left < pill.scrollLeft) pill.scrollTo({ left: left, behavior: reduced ? 'auto' : 'smooth' });
+      else if (right > pill.scrollLeft + pill.clientWidth) pill.scrollTo({ left: right - pill.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+      if (focusIt) tab.focus();
+    };
+
+    pillTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { pillSelect(tab, false); });
+    });
+    /* Tablist keys: arrows move and choose, Home and End jump to the ends */
+    pill.addEventListener('keydown', function (ev) {
+      var i = pillTabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = null;
+      if (ev.key === 'ArrowRight') next = pillTabs[(i + 1) % pillTabs.length];
+      else if (ev.key === 'ArrowLeft') next = pillTabs[(i - 1 + pillTabs.length) % pillTabs.length];
+      else if (ev.key === 'Home') next = pillTabs[0];
+      else if (ev.key === 'End') next = pillTabs[pillTabs.length - 1];
+      if (next) { ev.preventDefault(); pillSelect(next, true); }
+    });
+    /* The wash follows the pointer and the focus, and leaves with both */
+    var pillGlideShown = false;
+    var pillShowGlide = function (tab) { pillPlace(pillGlide, tab, pillGlideShown); pillGlideShown = true; };
+    var pillHideGlide = function () { pillGlideShown = false; pillGlide.classList.remove('on'); };
+    pill.addEventListener('pointerover', function (ev) {
+      var tab = ev.target.closest ? ev.target.closest('button[data-filter]') : null;
+      if (tab && pill.contains(tab)) pillShowGlide(tab);
+    });
+    pill.addEventListener('pointerleave', pillHideGlide);
+    pill.addEventListener('focusin', function (ev) {
+      var tab = ev.target.closest ? ev.target.closest('button[data-filter]') : null;
+      if (tab) pillShowGlide(tab);
+    });
+    pill.addEventListener('focusout', function (ev) {
+      if (!pill.contains(ev.relatedTarget) && !pill.matches(':hover')) pillHideGlide();
+    });
+    /* Fonts loading or the track resizing move the tabs; the indicator
+       follows without gliding (the source uses a ResizeObserver; the
+       window listener is the belt-and-braces fallback). */
+    if ('ResizeObserver' in window) {
+      var pillLastW = pill.getBoundingClientRect().width;
+      new ResizeObserver(function () {
+        var w = pill.getBoundingClientRect().width;
+        if (Math.abs(w - pillLastW) < 0.5) return;
+        pillLastW = w; pillPlaceInd(false);
+      }).observe(pill);
+    }
+    addEventListener('resize', function () { pillPlaceInd(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pillPlaceInd(false); });
+    pillPlaceInd(false);
+    pillPlaced = true;
+  }
+
+  /* 7 · Three.js hero scene ----------------------------------------------
      The Royal Street photograph re-rendered through a lens shader:
      slow cinematic push-in, gentle drift, barrel distortion, chromatic
      aberration at the edges, gold lift in the highlights, vignette.
