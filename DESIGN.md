@@ -113,6 +113,7 @@ Quick reference: Ink `#14161c`, Paper `#f4f3ec`, Card `#fffdf9`, Gold `#c9a227`,
 
 Site map (project, public address, local accent, master):
 - Hub: northbrand.net, gold on ink, ~/workspace/northbrand-hub/index.html
+- Stocks: northbrand.net/stocks, a path page on the hub project (hub Plate II, Reference and tools), no local accent, master ~/workspace/northbrand-hub/stocks.html, staged into the hub staging folder as stocks/index.html; the watchlist in alphabetical order with closing figures from the Stocks board snapshot, refreshed by hand when the list or figures change
 - School Dashboard: school.northbrand.net, private behind Cloudflare Access (sign-in required), linked only from the hub's Behind the login group since 2026-11-09, masters in ~/workspace/cadence-school/
 - Northbrand Aperture: northbrandaperture.net, the flagship photography site (monochrome first, Leica led), presented on the hub as the hero panel; its interior follows its own DESIGN.md at ~/workspace/northbrand-aperture/DESIGN.md, masters at ~/workspace/northbrand-aperture/site/
 - CFB Saga: cfbsaga.northbrand.net, Field Green data accent, ~/workspace/sagarin-site/index.html (refresh.py splices data only; shell and footer persist)
