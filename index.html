@@ -70,7 +70,7 @@
     --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   }
   /* Animated custom properties (registered so they can transition) */
-  @property --sheen-x { syntax: "<percentage>"; inherits: false; initial-value: 120%; }
+  @property --sheen-x { syntax: "<number>"; inherits: true; initial-value: 120; }
   @property --ring-rot { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 }
 
@@ -269,6 +269,81 @@
   }
 }
 </style>
+<script>
+/* ============================================================
+   ANIMATION PROTOTYPE 2026-12-23 · gate for the Anime.js layer
+   This bootstrap is part of the animation module itself: it adds
+   .nb-anim to <html> before the body parses, so the prototype CSS
+   at the end of this head can hold the hero elements at their
+   entrance start states with no flash of the finished page.
+   - No JS: the class is never added, nothing is ever hidden.
+   - Reduced motion: the class is never added; the page is the
+     live page, exactly.
+   - Library failure: the module at the end of the body removes
+     the class again, and the watchdog below does the same if the
+     module never runs at all. A CDN outage cannot blank the page.
+   ============================================================ */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('nb-anim');
+  window.__nbAnimGate = true;
+  window.__nbAnimWatchdog = setTimeout(function () {
+    if (!window.__nbAnimLive) {
+      document.documentElement.classList.remove('nb-anim');
+      /* The page is static now. If the module still arrives later,
+         it checks this flag and leaves the page alone. */
+      window.__nbAnimExpired = true;
+    }
+  }, 6000); /* CHANGE-ME: takeover deadline for the Anime module, ms */
+}
+</script>
+<style>
+/* ============================================================
+   ANIMATION PROTOTYPE 2026-12-23 · Anime.js layer CSS
+   Every rule is gated on html.nb-anim (JS on, motion allowed) or
+   html.nb-anim-live (the library loaded and the layer is running).
+   With no JS, a failed CDN, or reduced motion, none of this
+   applies and the page renders exactly as the live page does.
+   ============================================================ */
+@layer motion {
+  /* Entrance start states: held by CSS until the timeline sets its
+     own inline states and plays. The module releases each element
+     as its turn comes. */
+  html.nb-anim .ticker,
+  html.nb-anim .hero .eyebrow,
+  html.nb-anim .flagship,
+  html.nb-anim .frame-note { opacity: 0; }
+  html.nb-anim .hero h1 { opacity: 0; animation: none; } /* split lines take over from headline-in */
+  html.nb-anim .hero-rule { opacity: 0; }                /* the drawable draws it in */
+
+  /* The gold rule is an inline SVG in this prototype (was a div):
+     same 64px by 1px footprint, same gold, drawn by Anime. */
+  .hero-rule { background: none; display: block; }
+  .hero-rule line { stroke: var(--gold); }
+
+  /* Once the Anime layer is live it owns .reveal and .progress:
+     the legacy CSS transition, the scroll-driven rise animation,
+     and the CSS scroll-timeline progress fill all stand down so
+     nothing double-drives the same properties. */
+  html.nb-anim-live .reveal,
+  html.nb-anim-live .reveal.in {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.nb-anim-live .progress { animation: none !important; }
+
+  /* The row sheen: the legacy hover keyframes animate the sweep
+     directly; under the Anime layer the sweep position belongs to
+     the animatable, and the sheen stays lit while it settles home. */
+  html.nb-anim-live .entry:hover::before,
+  html.nb-anim-live .entry:focus-visible::before { animation: none; }
+  html.nb-anim-live .entry.sheen-on::before { opacity: 1; }
+
+  /* Parallax headroom: the hero media layer runs 64px tall at both
+     ends so its scroll travel never uncovers an edge.
+     CHANGE-ME: keep this at or above the parallax travel below. */
+  html.nb-anim-live .hero-media { inset: -64px 0; }
+}
+</style>
 </head>
 <body id="top">
 <div class="ambient" aria-hidden="true"></div>
@@ -297,7 +372,7 @@
       <span class="tk-group">
       <a class="tk-item" href="https://weekend.northbrand.net"><span class="tk-date">Dec 25</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
       <span class="tk-sep" aria-hidden="true">·</span>
-      <a class="tk-item" href="https://stocks.northbrand.net"><span class="tk-date">Dec 21</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
+      <a class="tk-item" href="https://stocks.northbrand.net"><span class="tk-date">Dec 22</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
       <span class="tk-sep" aria-hidden="true">·</span>
       <a class="tk-item" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 18</span><span><strong>Wylie Colorguard Digest</strong>: schedule and posts refreshed</span></a>
       <span class="tk-sep" aria-hidden="true">·</span>
@@ -305,7 +380,7 @@
       <span class="tk-group tk-dup" aria-hidden="true">
       <a class="tk-item" tabindex="-1" href="https://weekend.northbrand.net"><span class="tk-date">Dec 25</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
       <span class="tk-sep" aria-hidden="true">·</span>
-      <a class="tk-item" tabindex="-1" href="https://stocks.northbrand.net"><span class="tk-date">Dec 21</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
+      <a class="tk-item" tabindex="-1" href="https://stocks.northbrand.net"><span class="tk-date">Dec 22</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
       <span class="tk-sep" aria-hidden="true">·</span>
       <a class="tk-item" tabindex="-1" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 18</span><span><strong>Wylie Colorguard Digest</strong>: schedule and posts refreshed</span></a>
       <span class="tk-sep" aria-hidden="true">·</span>
@@ -353,7 +428,7 @@
   <div class="wrap hero-in">
     <p class="eyebrow">Abilene, Texas</p>
     <h1>Northbrand Aperture</h1>
-    <div class="hero-rule"></div>
+    <svg class="hero-rule" width="64" height="1" viewBox="0 0 64 1" aria-hidden="true" focusable="false"><line x1="0" y1="0.5" x2="64" y2="0.5" stroke-width="1"/></svg>
     <article class="flagship">
       <p class="eyebrow">Photography, the flagship</p>
       <p class="lede">Black and white, mostly. Leica in hand, Abilene underfoot. Real people, real places, nothing staged.</p>
@@ -547,7 +622,7 @@
   .entry::before {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px;
     background: linear-gradient(100deg, transparent 30%, oklch(from var(--gold) l c h / 0.09) 50%, transparent 70%);
-    background-size: 220% 100%; background-position: var(--sheen-x) 0;
+    background-size: 220% 100%; background-position: calc(var(--sheen-x) * 1%) 0;
     opacity: 0; transition: opacity var(--dur-ui) var(--ease-out);
   }
   .entry:hover::before, .entry:focus-visible::before { opacity: 1; animation: sheen 900ms var(--ease-out); }
@@ -863,6 +938,9 @@ document.documentElement.classList.add('js');
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
     var io = new IntersectionObserver(function (entries) {
+      /* Animation prototype 2026-12-23: once the Anime layer is live
+         it owns the reveals; this observer stands down. */
+      if (window.__nbAnimeReveals) return;
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
@@ -876,6 +954,9 @@ document.documentElement.classList.add('js');
   if (!CSS.supports('animation-timeline: scroll()')) {
     var bar = document.querySelector('.progress');
     var onScroll = function () {
+      /* Animation prototype 2026-12-23: once the Anime layer is live
+         it drives the progress hairline; this fallback stands down. */
+      if (window.__nbAnimeProgress) return;
       var h = document.documentElement;
       var max = h.scrollHeight - h.clientHeight;
       bar.style.transform = 'scaleX(' + (max > 0 ? (h.scrollTop / max) : 0) + ')';
@@ -903,6 +984,7 @@ document.documentElement.classList.add('js');
        specular system the other glass surfaces already use */
     document.querySelectorAll('.topbar, .flagship, .plate, .today-cell').forEach(function (el) {
       el.addEventListener('pointermove', function (ev) {
+        if (window.__nbAnimeGlass) return; /* the Anime layer owns the specular pool */
         var r = el.getBoundingClientRect();
         el.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
         el.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
@@ -1136,6 +1218,345 @@ document.documentElement.classList.add('js');
     } catch (e) { /* poster stays */ }
   }
 })();
+</script>
+
+<script type="module">
+/* ============================================================
+   ANIMATION PROTOTYPE 2026-12-23 · Anime.js 5.1.0 motion layer
+   ------------------------------------------------------------
+   What this layer does, in order:
+   1. Entrance: one timeline choreographs the ticker, the hero
+      eyebrow, the split headline lines, the gold rule drawing
+      itself in, the hero photograph settling, the flagship panel,
+      and the frame caption. One clock, not five keyframe clocks.
+   2. Scroll: the hero photograph parallaxes as it scrolls away,
+      plate headers settle in proportion to scroll travel, the
+      index rows stagger in plate by plate, and the gold progress
+      hairline is scrubbed by an eased scroll observer. The legacy
+      IntersectionObserver reveals and the CSS scroll-driven
+      animations stand down (see the two window flags below).
+   3. Micro-interactions: the glass light pool follows the pointer
+      through createAnimatable (it used to snap), and the gold
+      sheen sweep on each index row is retargeted through an
+      animatable and settles back with a spring on leave.
+      DNA note: hover never scales or moves a card on Northbrand
+      pages (DESIGN.md section 10), so the row hover stays a gold
+      sweep, now spring-settled, with no image scale.
+   4. Reduced motion: the gate in the head never adds .nb-anim for
+      reduced-motion visitors, and the scope below double-checks
+      its media query before building anything. Either way the
+      reduced path is the live page, complete and still.
+   Failure story: if the CDN import fails, the catch at the bottom
+   removes .nb-anim and every element returns to its final state.
+   The page never depends on this layer to be readable.
+   CHANGE-ME values are marked inline: durations, stagger steps,
+   parallax travel, spring stiffness, scroll thresholds.
+   ============================================================ */
+
+/* Only run when the head gate opted in (JS on, motion allowed). */
+if (window.__nbAnimGate) {
+  try {
+    /* Pinned 5.1.0, one ES module request. The per-module subpath
+       imports were tried first (about 41 KB gzipped across 43 small
+       files); one bundled request (about 46 KB gzipped) proved far
+       more reliable, and only the named exports below are used.
+       CHANGE-ME: the pinned version lives in this URL. */
+    const {
+      animate,
+      createTimeline,
+      createScope,
+      onScroll,
+      svg,
+      splitText,
+      createAnimatable,
+      stagger,
+      utils,
+      cubicBezier,
+      spring,
+    } = await import('https://cdn.jsdelivr.net/npm/animejs@5.1.0/+esm');
+
+    /* The watchdog already gave up and released the static page:
+       do not hijack elements the visitor can already see. (A throw,
+       not a return: module top level has no return. The catch below
+       recognises this one and stays quiet.) */
+    if (window.__nbAnimExpired) throw new Error('nb-expired');
+
+    const rootEl = document.documentElement;
+
+    /* Takeover: from here the layer is live. The watchdog stands
+       down, the CSS hands .reveal and .progress over, and the
+       legacy behaviour script stops driving both (its two flag
+       checks read these on every callback, so order is safe). */
+    window.__nbAnimLive = true;
+    clearTimeout(window.__nbAnimWatchdog);
+    rootEl.classList.add('nb-anim-live');
+    window.__nbAnimeReveals = true;
+    window.__nbAnimeProgress = true;
+    window.__nbAnimeGlass = true;
+
+    /* The house curves, DESIGN.md section 10, as Anime easings.
+       CHANGE-ME: retune the whole layer's feel here first. */
+    const easeOutStrong = cubicBezier(0.23, 1, 0.32, 1);
+    const easeInOutStrong = cubicBezier(0.77, 0, 0.175, 1);
+
+    /* Split after the display font lands, so the line breaks are
+       measured in Fraunces and never re-break mid-entrance. The
+       race keeps a slow font from stalling the whole layer. */
+    let fontTimer = 0;
+    await Promise.race([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      new Promise((resolve) => { fontTimer = setTimeout(resolve, 1500); }),
+    ]);
+    clearTimeout(fontTimer);
+
+    const scope = createScope({
+      root: document.body,
+      mediaQueries: { reduceMotion: '(prefers-reduced-motion: reduce)' },
+      defaults: { ease: easeOutStrong },
+    }).add((self) => {
+      /* Reduced motion won the race after all (or changed live):
+         hand everything back to the static page and build nothing. */
+      if (self.matches.reduceMotion) {
+        rootEl.classList.remove('nb-anim', 'nb-anim-live');
+        window.__nbAnimeReveals = false;
+        window.__nbAnimeProgress = false;
+        window.__nbAnimeGlass = false;
+        return;
+      }
+
+      /* A live toggle back to full motion re-runs this constructor:
+         re-claim the hand-offs the reduced path gave back. */
+      rootEl.classList.add('nb-anim-live');
+      window.__nbAnimeReveals = true;
+      window.__nbAnimeProgress = true;
+      window.__nbAnimeGlass = true;
+
+      /* ---------- 1 · Entrance timeline ---------- */
+      const headline = document.querySelector('.hero h1');
+      const split = headline ? splitText(headline, { lines: { wrap: 'clip' } }) : null;
+      /* The gate CSS held the whole headline at opacity 0; the split
+         lines carry the motion now, so release the container. The
+         lines themselves start below their clip masks. */
+      if (headline) headline.style.opacity = '1';
+      const ruleLine = document.querySelector('.hero-rule line')
+        ? svg.createDrawable('.hero-rule line')
+        : null;
+
+      const entrance = createTimeline({ defaults: { ease: easeOutStrong } });
+      entrance
+        /* The photograph settles from a slight oversize across the
+           whole entrance. CHANGE-ME: start scale and duration. */
+        .add('.hero-media', { scale: [1.07, 1], duration: 1600, ease: easeInOutStrong }, 0)
+        /* The ticker fades down into place first, it sits highest.
+           CHANGE-ME: entrance delays step the sequence. */
+        .add('.ticker', { opacity: [0, 1], y: [-8, 0], duration: 500 }, 120)
+        .add('.hero .eyebrow', { opacity: [0, 1], y: [10, 0], duration: 520 }, 180);
+      /* Headline lines rise out of their masks, one after another.
+         Two library facts shape this code. Anime has no yPercent
+         (that is a GSAP name); a percentage y on the line is
+         relative to the line's own height, which is exactly the
+         mask travel needed. And splitText populates .lines
+         asynchronously (it waits for document.fonts.ready
+         internally), so at timeline-build time the array is still
+         empty and a timeline .add() finds no targets. addEffect is
+         the library's own hook: it runs the moment the split
+         lands, and again on any re-split. The stagger start holds
+         the lines to their entrance cue.
+         CHANGE-ME: entrance cue, line stagger, duration. */
+      if (split) {
+        split.addEffect((splitter) => animate(splitter.lines, {
+          y: ['115%', '0%'],
+          duration: 850,
+          delay: stagger(110, { start: 260 }),
+          ease: easeOutStrong,
+        }));
+      }
+      /* The gold rule draws itself in as an SVG stroke while its
+         container fades to its resting 0.85. */
+      entrance
+        .add('.hero-rule', { opacity: [0, 0.85], duration: 300 }, 620);
+      if (ruleLine) {
+        entrance.add(ruleLine, { draw: ['0 0', '0 1'], duration: 650, ease: easeInOutStrong }, 620);
+      }
+      entrance
+        .add('.flagship', { opacity: [0, 1], y: [26, 0], duration: 720 }, 800)
+        .add('.frame-note', { opacity: [0, 1], y: [10, 0], duration: 500 }, 1100);
+
+      /* ---------- 2 · Scroll-driven motion ---------- */
+      /* Hero parallax: the media layer drifts down slower than the
+         scroll as the hero leaves, scrubbed by the scroll position.
+         CHANGE-ME: travel in px (the CSS oversize above must cover
+         at least this much). */
+      animate('.hero-media', {
+        y: [0, 56],
+        ease: 'linear',
+        autoplay: onScroll({
+          container: document.body,
+          target: '.hero',
+          enter: 'start start',
+          leave: 'start end',
+          sync: true,
+        }),
+      });
+
+      /* Progress hairline: scrubbed across the whole page with an
+         eased catch-up, so the fill glides instead of stepping.
+         CHANGE-ME: sync value (true is exact, 0 to 1 eases the lag). */
+      animate('.progress', {
+        scaleX: [0, 1],
+        ease: 'linear',
+        autoplay: onScroll({
+          container: document.body,
+          target: document.body,
+          enter: 'start start',
+          leave: 'end end',
+          sync: 0.5,
+        }),
+      });
+
+      /* Plate headers settle as they travel up the viewport:
+         progress is the scroll position itself, not a trigger. */
+      document.querySelectorAll('.plate-head').forEach((head) => {
+        animate(head, {
+          y: [14, 0],
+          opacity: [0.35, 1],
+          ease: 'linear',
+          autoplay: onScroll({
+            container: document.body,
+            target: head,
+            enter: 'end start',
+            leave: '45% start',
+            sync: true,
+          }),
+        });
+      });
+
+      /* Reveals: the legacy system's look (rise 18px, blur 6px,
+         640ms, Ease Out Strong) on Anime's clock. Standalone blocks
+         play as they enter; each plate's rows stagger as one unit
+         when the plate enters. Start states are set inline at build
+         time, so nothing waits visible and then jumps.
+         CHANGE-ME: rise distance, blur, duration, row stagger. */
+      const revealFrom = { opacity: 0, y: 18, filter: 'blur(6px)' };
+      const revealTo = {
+        opacity: [0, 1],
+        y: [18, 0],
+        filter: ['blur(6px)', 'blur(0px)'],
+        duration: 640,
+        ease: easeOutStrong,
+      };
+      const revealObserver = (target) => onScroll({
+        container: document.body,
+        target,
+        enter: 'end-=10% start',
+        sync: 'play',
+        repeat: false, /* one-shot, like the legacy observer's unobserve */
+      });
+
+      document.querySelectorAll('.reveal').forEach((el) => {
+        if (el.classList.contains('plate') || el.classList.contains('entry')) return;
+        utils.set(el, revealFrom);
+        animate(el, { ...revealTo, autoplay: revealObserver(el) });
+      });
+      document.querySelectorAll('.plate.reveal').forEach((plate) => {
+        utils.set(plate, revealFrom);
+        animate(plate, { ...revealTo, autoplay: revealObserver(plate) });
+        const entries = plate.querySelectorAll('.entry.reveal');
+        if (entries.length) {
+          utils.set(entries, revealFrom);
+          animate(entries, {
+            ...revealTo,
+            delay: stagger(70),
+            autoplay: revealObserver(plate),
+          });
+        }
+      });
+
+      /* ---------- 3 · Micro-interactions ---------- */
+      /* The glass light pool, smoothed: each surface gets one
+         animatable for its specular position, so the light trails
+         the pointer softly instead of snapping to it. Pointer-fine
+         devices only, matching the legacy behaviour.
+         CHANGE-ME: follow duration (lower is tighter). */
+      if (window.matchMedia('(pointer: fine)').matches) {
+        /* One AbortController owns every listener in this section;
+           the cleanup returned at the bottom of this constructor
+           runs when the scope reverts (a live reduced-motion
+           toggle, for instance), so nothing double-registers. */
+        const micro = new AbortController();
+        const microSignal = { signal: micro.signal };
+        const liveTimers = new Set();
+        const later = (fn, ms) => {
+          const id = setTimeout(() => { liveTimers.delete(id); fn(); }, ms);
+          liveTimers.add(id);
+          return id;
+        };
+        const dropTimer = (id) => { clearTimeout(id); liveTimers.delete(id); };
+
+        document.querySelectorAll('.topbar, .flagship, .plate, .today-cell').forEach((el) => {
+          /* The unit lives in the animatable config and the setter
+             takes the raw number; a unit string here would snap
+             instead of tweening. */
+          const pool = createAnimatable(el, {
+            '--mx': { duration: 450, ease: easeOutStrong, unit: '%' },
+            '--my': { duration: 450, ease: easeOutStrong, unit: '%' },
+          });
+          el.addEventListener('pointermove', (ev) => {
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            pool['--mx'](Math.round((ev.clientX - r.left) / r.width * 1000) / 10);
+            pool['--my'](Math.round((ev.clientY - r.top) / r.height * 1000) / 10);
+          }, microSignal);
+        });
+
+        /* The gold sheen sweep on each index row: one animatable
+           retargets the sweep position; entering runs it across,
+           leaving settles it home with a spring.
+           CHANGE-ME: sweep duration and the spring's bounce. */
+        document.querySelectorAll('.entry').forEach((entry) => {
+          const sheen = createAnimatable(entry, {
+            '--sheen-x': { duration: 900, ease: easeOutStrong },
+          });
+          let settleTimer = 0;
+          const sweepIn = () => {
+            dropTimer(settleTimer);
+            entry.classList.add('sheen-on');
+            sheen['--sheen-x'](-20);
+          };
+          const sweepHome = () => {
+            sheen['--sheen-x'](120, 700, spring({ bounce: 0.45 }));
+            /* Keep the sheen lit while the spring settles, then let
+               it go dark. The hold runs just past the spring's own
+               duration so the class never cuts the settle short.
+               CHANGE-ME: settle hold, ms. */
+            settleTimer = later(() => entry.classList.remove('sheen-on'), 720);
+          };
+          entry.addEventListener('pointerenter', sweepIn, microSignal);
+          entry.addEventListener('pointerleave', sweepHome, microSignal);
+          entry.addEventListener('focus', sweepIn, microSignal);
+          entry.addEventListener('blur', sweepHome, microSignal);
+        });
+
+        /* Scope cleanup: the scope calls this when it reverts. */
+        return () => {
+          micro.abort();
+          liveTimers.forEach((id) => clearTimeout(id));
+          liveTimers.clear();
+        };
+      }
+    });
+  } catch (err) {
+    /* The library did not load or the build failed: return the page
+       to its static self. Nothing here may ever cost the content. */
+    if (!err || err.message !== 'nb-expired') {
+      console.error('Anime layer failed, page stays static: ' + (err && err.stack || err));
+    }
+    document.documentElement.classList.remove('nb-anim', 'nb-anim-live');
+    window.__nbAnimeReveals = false;
+    window.__nbAnimeProgress = false;
+    window.__nbAnimeGlass = false;
+  }
+}
 </script>
 </body>
 </html>
