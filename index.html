@@ -4,81 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101218">
 <meta name="description" content="Northbrand Collective: the index of the Collective's pages and projects, Abilene, Texas.">
 <title>Northbrand Collective</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('nb-boot');
+  window.__nbBootGate = true;
+  window.__nbBootTimer = setTimeout(function () {
+    if (!window.__nbGsapLive) {
+      document.documentElement.classList.remove('nb-boot');
+      window.__nbBootExpired = true;
+    }
+  }, 5000);
+}
+</script>
 <style>
-/* ============================================================
-   NORTHBRAND HUB · round two, LIVE 2026-12-10 (shipped to
-   northbrand.net after Brandon approved the preview with one change:
-   the footer's Navigate column removed; see the footer CSS note).
-   Base: the current live hub (candidate v4 plus the round one 21st
-   adaptations, which went live 2026-12-06). Round one applied the
-   Unslop polish fixes (see ../unslop-audit-2026-12-06.md) and adapted
-   Hero Section Dark (gold wash behind the masthead, the frame
-   caption as a glass pill) and Glass Card (polished inner edge
-   ring, layered shadow, refractive rim on the flagship panel).
-   Round two adapts two more 21st.dev components: Glide Pill Tabs
-   (the plate switcher above the index) and Minimal Two-Column
-   Footer (the footer brand block and bar; its Navigate column was
-   cut at go-live). See
-   ../round-two-build-note-2026-12-10.md for what was taken,
-   adapted, and rejected in each.
-   One layout system, one motion system, page-wide.
-   CHANGE-ME values are marked: palette seed, spacing, speeds.
-   ============================================================ */
 @layer tokens, base, layout, components, motion, overrides;
 
-/* ---------- TOKENS: the whole family derives from one gold seed ---------- */
+/* ---------- TOKENS: Northbrand Design DNA ---------- */
 @layer tokens {
   :root {
-    /* CHANGE-ME: the seed every color below is mixed from */
-    --seed: #c9a227;
-    --gold: oklch(from var(--seed) 0.72 0.13 h);
-    --gold-bright: oklch(from var(--seed) 0.82 0.12 h);
-    --gold-deep: oklch(from var(--seed) 0.52 0.11 h);
-    --ink: #101218;                                   /* page ground */
-    --ink-2: #16181f;                                 /* raised ground */
-    --paper: #ece9df;                                 /* primary text */
-    --paper-dim: color-mix(in oklch, var(--paper) 68%, var(--ink));
-    --paper-faint: color-mix(in oklch, var(--paper) 60%, var(--ink)); /* v4: raised from 46% after the Impeccable detector flagged the faintest labels under WCAG AA */
-    --hairline: color-mix(in oklch, var(--paper) 14%, transparent);
-    --glass: oklch(from var(--ink-2) l c h / 0.66);    /* tinted glass fill */
-    --glass-edge: color-mix(in oklch, var(--gold) 34%, transparent);
+    --gold: #c9a227;
+    --gold-bright: #e8b33c;
+    --gold-deep: #9a7208;
+    --ink: #101218;
+    --ink-2: #16181f;
+    --paper: #ece9df;
+    --paper-dim: color-mix(in oklch, var(--paper) 74%, var(--ink));
+    --paper-faint: color-mix(in oklch, var(--paper) 60%, var(--ink));
+    --hairline: color-mix(in oklch, var(--paper) 13%, transparent);
+    --glass: rgba(18, 20, 26, 0.72);
+    --glass-edge: rgba(201, 162, 39, 0.34);
 
-    /* One spacing rhythm, used everywhere. CHANGE-ME: base unit */
-    --u: 8px;
-    --s1: calc(var(--u) * 1);  --s2: calc(var(--u) * 2);
-    --s3: calc(var(--u) * 3);  --s4: calc(var(--u) * 4);
-    --s6: calc(var(--u) * 6);  --s8: calc(var(--u) * 8);
+    --s1: 8px;
+    --s2: 16px;
+    --s3: 24px;
+    --s4: 32px;
+    --s5: 40px;
+    --s6: 48px;
+    --s8: 64px;
 
-    /* One radius scale */
-    --r-lg: 22px; --r-md: 16px; --r-pill: 999px;
+    --r-lg: 22px;
+    --r-md: 16px;
+    --r-sm: 10px;
+    --r-pill: 999px;
 
-    /* Motion tokens: one easing family, UI moves stay under 300ms.
-       Longer ambient loops (iris, drift) are decorative, listed apart. */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-inout: cubic-bezier(0.77, 0, 0.175, 1);
     --dur-ui: 240ms;
-    --dur-reveal: 640ms;
 
     --font-display: "Fraunces", Georgia, serif;
-    --font-ui: "Archivo", system-ui, sans-serif;
+    --font-ui: "Archivo", system-ui, -apple-system, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   }
-  /* Animated custom properties (registered so they can transition) */
+
   @property --sheen-x { syntax: "<number>"; inherits: true; initial-value: 120; }
-  @property --ring-rot { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 }
 
 /* ---------- BASE ---------- */
 @layer base {
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  html:focus-within { scroll-behavior: smooth; }
+  html {
+    background: var(--ink);
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-deep) transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
   body {
     background: var(--ink);
     color: var(--paper);
@@ -86,1477 +84,2172 @@
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    min-height: 100vh;
   }
   ::selection { background: var(--gold); color: var(--ink); }
-  /* Browser surfaces carry the design too: themed scrollbar, offset links */
-  html { scrollbar-width: thin; scrollbar-color: var(--gold-deep) transparent; }
   ::-webkit-scrollbar { width: 9px; }
-  ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 99px; border: 2px solid var(--ink); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold-deep);
+    border-radius: 99px;
+    border: 2px solid var(--ink);
+  }
   a { color: inherit; text-underline-offset: 3px; }
-
-  /* Ambient backdrop: the whole page floats over a slow field of gold
-     light, so the glass below the hero has something real to blur.
-     Two blurred blooms drift on long loops; a fine grain sits over all. */
-  .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--ink); }
-  .ambient::before, .ambient::after {
-    content: ""; position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%;
-    filter: blur(70px); opacity: 0.15; pointer-events: none;
-  }
-  .ambient::before {
-    background: radial-gradient(circle, var(--gold) 0%, transparent 62%);
-    top: -28vmax; right: -20vmax; animation: drift-a 46s var(--ease-inout) infinite alternate;
-  }
-  .ambient::after {
-    background: radial-gradient(circle, var(--gold-deep) 0%, transparent 60%);
-    bottom: -30vmax; left: -22vmax; opacity: 0.11; animation: drift-b 58s var(--ease-inout) infinite alternate;
-  }
-  @keyframes drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(-9vmax, 12vmax) scale(1.14); } }
-  @keyframes drift-b { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(10vmax, -9vmax) scale(0.96); } }
-  .grain {
-    position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-  }
   img { display: block; max-width: 100%; }
+
+  /* Persistent Three.js optical WebGL stage behind the page */
+  #stage3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  #stage3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 700ms var(--ease-out);
+  }
+  #stage3d canvas.ready { opacity: 1; }
+
+  /* Poster fallback beneath WebGL canvas */
+  .poster-fallback {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .poster-fallback img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.45;
+    filter: grayscale(100%) contrast(1.06);
+  }
+  .poster-fallback::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 45% at 50% 0%, rgba(201, 162, 39, 0.12), transparent 70%),
+      linear-gradient(180deg, rgba(16, 18, 24, 0.45), rgba(16, 18, 24, 0.28) 38%, rgba(16, 18, 24, 0.96) 84%, var(--ink) 100%);
+  }
+
+  /* Subtle film grain */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  .page-shell { position: relative; z-index: 10; }
+
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
-    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
   }
-  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  .wrap {
+    width: min(1120px, 100% - 40px);
+    margin-inline: auto;
+  }
 }
 
-/* ---------- SCROLL PROGRESS: a gold hairline that fills as you read ---------- */
+/* ---------- COMPONENTS: Vectored Card Layers & Reticles ---------- */
 @layer components {
   .progress {
-    position: fixed; inset: 0 auto auto 0; height: 2px; width: 100%;
+    position: fixed;
+    inset: 0 auto auto 0;
+    height: 2px;
+    width: 100%;
     background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
-    transform-origin: 0 50%; transform: scaleX(0); z-index: 60;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 90;
+    pointer-events: none;
   }
-  @supports (animation-timeline: scroll()) {
-    .progress { animation: progress-fill linear both; animation-timeline: scroll(root); }
-    @keyframes progress-fill { to { transform: scaleX(1); } }
+
+  /* Double-layered architectural vector frame on cards */
+  .vec-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .vec-card::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: calc(var(--r-lg) - 5px);
+    border: 1px solid rgba(201, 162, 39, 0.13);
+    pointer-events: none;
+    z-index: 0;
+    transition: border-color var(--dur-ui) var(--ease-out);
+  }
+  .vec-card:hover::after {
+    border-color: rgba(232, 179, 60, 0.28);
+  }
+
+  /* Corner Leica viewfinder ticks */
+  .reticle-tick {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.7;
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+  .reticle-tick::before,
+  .reticle-tick::after {
+    content: "";
+    position: absolute;
+    background: var(--gold-bright);
+  }
+  .reticle-tick.tl { top: 0; left: 0; }
+  .reticle-tick.tl::before { top: 0; left: 0; width: 12px; height: 1px; }
+  .reticle-tick.tl::after { top: 0; left: 0; width: 1px; height: 12px; }
+  .reticle-tick.tr { top: 0; right: 0; }
+  .reticle-tick.tr::before { top: 0; right: 0; width: 12px; height: 1px; }
+  .reticle-tick.tr::after { top: 0; right: 0; width: 1px; height: 12px; }
+  .reticle-tick.bl { bottom: 0; left: 0; }
+  .reticle-tick.bl::before { bottom: 0; left: 0; width: 12px; height: 1px; }
+  .reticle-tick.bl::after { bottom: 0; left: 0; width: 1px; height: 12px; }
+  .reticle-tick.br { bottom: 0; right: 0; }
+  .reticle-tick.br::before { bottom: 0; right: 0; width: 12px; height: 1px; }
+  .reticle-tick.br::after { bottom: 0; right: 0; width: 1px; height: 12px; }
+
+  /* Subtle spine connector between major sections (follows page rhythm cleanly) */
+  .spine-link {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    height: 44px;
+    pointer-events: none;
+    position: relative;
+  }
+  .spine-link svg {
+    width: 120px;
+    height: 44px;
+    overflow: visible;
+  }
+  .spine-link line,
+  .spine-link circle {
+    stroke: var(--gold);
+    fill: none;
+  }
+
+  /* Embedded per-card SVG vector graphic layer */
+  .card-vec {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    color: var(--gold);
+    will-change: transform, opacity;
+  }
+  .card-vec path,
+  .card-vec circle,
+  .card-vec line,
+  .card-vec rect,
+  .card-vec polyline,
+  .card-vec polygon {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Dedicated vector glyph inside each index row */
+  .entry-vec {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 132px;
+    height: 76px;
+    pointer-events: none;
+    z-index: 0;
+    color: var(--gold);
+    opacity: 0.28;
+    transition: opacity 280ms var(--ease-out), color 280ms var(--ease-out), transform 320ms var(--ease-out);
+  }
+  .entry:hover .entry-vec,
+  .entry:focus-visible .entry-vec {
+    opacity: 0.82;
+    color: var(--gold-bright);
+    transform: translateY(-50%) translateX(-4px);
+  }
+  @media (max-width: 720px) {
+    .entry-vec {
+      width: 96px;
+      height: 58px;
+      right: 26px;
+      opacity: 0.22;
+    }
+  }
+  @media (max-width: 480px) {
+    .entry-vec {
+      width: 76px;
+      height: 48px;
+      right: 20px;
+      top: 26px;
+      transform: none;
+      opacity: 0.24;
+    }
+    .entry:hover .entry-vec,
+    .entry:focus-visible .entry-vec {
+      transform: translateX(-2px);
+    }
+  }
+
+  /* Subtle background drafting hairline layer inside Plate panels */
+  .plate-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.38;
   }
 }
 
-/* ---------- TOP BAR: tinted liquid glass, one bar everywhere ---------- */
+/* ---------- LAYOUT ---------- */
 @layer layout {
+  /* Top bar */
   .topbar {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: blur(18px) saturate(1.3);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
     background: var(--glass);
     border-bottom: 1px solid var(--hairline);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
   .topbar-in {
-    display: flex; align-items: center; gap: var(--s3);
-    min-height: 60px; padding-block: var(--s1);
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 60px;
+    padding-block: var(--s1);
   }
-  .brand { font-family: var(--font-display); font-size: 19px; font-weight: 560; white-space: nowrap; text-decoration: none; }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 560;
+    white-space: nowrap;
+    text-decoration: none;
+  }
   .brand em { font-style: normal; color: var(--gold); }
-  .topnav { display: flex; gap: var(--s3); margin-left: auto; }
+  .topnav {
+    display: flex;
+    gap: var(--s3);
+    margin-left: auto;
+  }
   .topnav a {
-    font-size: 13.5px; color: var(--paper-dim); text-decoration: none;
-    padding: 8px 4px; position: relative; white-space: nowrap;
+    font-size: 13.5px;
+    color: var(--paper-dim);
+    text-decoration: none;
+    padding: 8px 4px;
+    border-radius: var(--r-sm);
+    position: relative;
+    white-space: nowrap;
     transition: color var(--dur-ui) var(--ease-out);
   }
   .topnav a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-    background: var(--gold); transform: scaleX(0); transform-origin: 0 50%;
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
     transition: transform var(--dur-ui) var(--ease-out);
   }
-  .topnav a:hover, .topnav a:focus-visible { color: var(--paper); }
-  .topnav a:hover::after, .topnav a:focus-visible::after { transform: scaleX(1); }
+  .topnav a:hover,
+  .topnav a:focus-visible { color: var(--paper); }
+  .topnav a:hover::after,
+  .topnav a:focus-visible::after { transform: scaleX(1); }
+  .topnav a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
   .clock {
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em;
-    color: var(--paper-faint); white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--paper-faint);
+    white-space: nowrap;
   }
   .clock b { color: var(--paper-dim); font-weight: 500; }
   @media (max-width: 760px) {
-    .topnav { display: none; }              /* phone: the index itself is the nav */
+    .topnav { display: none; }
     .topbar-in { justify-content: space-between; gap: var(--s2); }
   }
   @media (max-width: 480px) {
     .brand { font-size: 16.5px; }
     .clock { font-size: 11px; letter-spacing: 0.08em; }
   }
-}
 
-/* ---------- HERO ---------- */
-@layer layout {
-  .hero { position: relative; overflow: hidden; isolation: isolate; }
-  .hero-media { position: absolute; inset: 0; z-index: -2; }
-  .hero-media img, .hero-media canvas {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  /* What's New ticker */
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    background: rgba(16, 18, 24, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
   }
-  .hero-media canvas { opacity: 0; transition: opacity 900ms var(--ease-out); }
-  .hero-media canvas.on { opacity: 1; }
-  .hero-shade {
-    position: absolute; inset: 0; z-index: -1;
+  .ticker-label {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .ticker-view {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-left: 8px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 96%, transparent);
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker-track { animation: ticker-scroll 55s linear infinite; }
+  }
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track { animation-play-state: paused; }
+  .tk-group { display: flex; align-items: center; }
+  .tk-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px;
+    color: var(--paper-dim);
+    font-size: 13.5px;
+    text-decoration: none;
+    transition: color var(--dur-ui) var(--ease-out);
+  }
+  .tk-item:hover { color: var(--paper); }
+  .tk-item strong { color: var(--paper); font-weight: 600; }
+  .tk-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .tk-sep { color: var(--gold-deep); padding: 0 4px; }
+  @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-view { overflow-x: auto; }
+    .tk-dup { display: none; }
+  }
+
+  /* Hero section */
+  .hero {
+    position: relative;
+    min-height: calc(100svh - 96px);
+    display: grid;
+    align-items: center;
+    padding: var(--s4) 0 var(--s6);
+    scroll-margin-top: 72px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
     background:
-      /* 21st hero wash, adapted: the component's soft radial glow above
-         the headline, in the house gold instead of its purple */
-      radial-gradient(58% 44% at 50% -6%, oklch(from var(--gold) l c h / 0.16), transparent 70%),
-      linear-gradient(180deg, oklch(from var(--ink) l c h / 0.52), oklch(from var(--ink) l c h / 0.18) 42%, oklch(from var(--ink) l c h / 0.88) 96%),
-      radial-gradient(90% 60% at 50% 38%, transparent 40%, oklch(from var(--ink) l c h / 0.42));
+      radial-gradient(56% 42% at 50% 18%, rgba(16, 18, 24, 0.48) 0%, rgba(16, 18, 24, 0.14) 55%, transparent 100%),
+      linear-gradient(180deg, transparent 64%, rgba(16, 18, 24, 0.65) 88%, var(--ink) 100%);
+    z-index: 0;
   }
-  /* The aperture iris: layered SVG rings at three depths, slow rotation,
-     pointer parallax shifts each layer a different amount (JS sets --px/--py). */
-  .iris { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; }
-  .iris svg { width: min(880px, 150vw); height: auto; overflow: visible; }
-  .iris .layer { transform-box: fill-box; transform-origin: center; }
-  .iris .spin-a { animation: spin 140s linear infinite; }
-  .iris .spin-b { animation: spin-rev 190s linear infinite; }
-  .iris .par-a { transform: translate(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px)); }
-  .iris .par-b { transform: translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -18px)); }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes spin-rev { to { transform: rotate(-360deg); } }
-
-  .hero-in { padding: var(--s8) 0 var(--s6); text-align: center; }
+  .hero-in {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
   .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(44px, 9.5vw, 96px);
-    font-weight: 480; letter-spacing: -0.015em; line-height: 1.02;
-    margin-top: var(--s2);
-    /* Kinetic type: the variable weight breathes once on load */
-    animation: headline-in 1100ms var(--ease-out) both;
+    font-size: clamp(42px, 7.6vw, 84px);
+    font-weight: 460;
+    letter-spacing: -0.018em;
+    line-height: 1.02;
+    margin-top: var(--s1);
+    text-shadow: 0 10px 40px rgba(0, 0, 0, 0.72);
   }
-  @keyframes headline-in {
-    from { font-variation-settings: "wght" 300; opacity: 0; transform: translateY(14px); }
-    to   { font-variation-settings: "wght" 480; opacity: 1; transform: none; }
+  .line-mask { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  .line-inner { display: inline-block; }
+  .hero-rule {
+    display: block;
+    width: 84px;
+    height: 1px;
+    margin: var(--s2) auto 0;
+    overflow: visible;
   }
-  .hero-rule { width: 64px; height: 1px; background: var(--gold); margin: var(--s3) auto 0; opacity: 0.85; }
+  .hero-rule line { stroke: var(--gold); stroke-width: 1.2; }
 
-  /* Flagship panel: the same tinted glass as the bar and the index */
-  .flagship {
-    position: relative;
-    margin: var(--s6) auto 0; max-width: 680px; text-align: left;
-    background: var(--glass);
-    backdrop-filter: blur(20px) saturate(1.35);
-    -webkit-backdrop-filter: blur(20px) saturate(1.35);
-    border: 1px solid var(--glass-edge);
-    border-radius: var(--r-lg);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07), 0 24px 60px oklch(0 0 0 / 0.42);
-    padding: var(--s4);
+  .optical-meta {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: var(--s2);
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    background: rgba(16, 18, 24, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(201, 162, 39, 0.28);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+    white-space: nowrap;
   }
-  .flagship p.lede { font-family: var(--font-display); font-size: clamp(19px, 2.6vw, 23px); line-height: 1.42; margin-top: var(--s2); }
+  .optical-meta b { color: var(--gold-bright); font-weight: 500; }
+  .optical-meta span.sep { width: 12px; height: 1px; background: var(--glass-edge); }
+
+  /* Flagship panel: crisp translucent glass with layered internal vector markings */
+  .flagship {
+    margin: var(--s4) auto 0;
+    max-width: 650px;
+    text-align: left;
+    background: rgba(16, 18, 24, 0.48);
+    backdrop-filter: blur(11px) saturate(1.22);
+    -webkit-backdrop-filter: blur(11px) saturate(1.22);
+    border: 1px solid rgba(232, 179, 60, 0.52);
+    border-radius: var(--r-lg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 26px 64px rgba(0, 0, 0, 0.44);
+    padding: var(--s3) var(--s4);
+  }
+  .flagship > *:not(.reticle-tick):not(.card-vec) { position: relative; z-index: 1; }
+  .flagship .card-vec {
+    right: -14px;
+    bottom: -18px;
+    width: 196px;
+    height: 196px;
+    opacity: 0.28;
+  }
+  .flagship p.lede {
+    font-family: var(--font-display);
+    font-size: clamp(19px, 2.3vw, 22px);
+    line-height: 1.4;
+    margin-top: var(--s1);
+    color: var(--paper);
+  }
   .flagship p.by { color: var(--paper-dim); margin-top: var(--s2); font-size: 15px; }
   .flagship-row { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s3); flex-wrap: wrap; }
   .btn {
-    display: inline-block; background: var(--gold); color: var(--ink);
-    font-weight: 600; font-size: 15px; text-decoration: none;
-    padding: 12px 24px; border-radius: var(--r-pill);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 0 24px;
+    border-radius: var(--r-pill);
     transition: background var(--dur-ui) var(--ease-out);
   }
-  /* Unslop fix (audit 19): hover changes color only, per DNA section 10 */
-  .btn:hover, .btn:focus-visible { background: var(--gold-bright); }
-  .flagship .domain { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--paper-faint); }
-  /* 21st hero badge, adapted: the component's title pill becomes the
-     frame caption, a quiet glass pill under the flagship panel */
-  .frame-note {
-    display: flex; justify-content: center; margin-top: var(--s3);
+  .btn:hover,
+  .btn:focus-visible { background: var(--gold-bright); }
+  .btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+  .flagship .domain {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
   }
+  .frame-note { display: flex; justify-content: center; margin-top: var(--s3); }
   .frame-note span {
-    padding: 8px 16px; border-radius: var(--r-pill);
-    background: var(--glass);
-    backdrop-filter: blur(20px) saturate(1.35);
-    -webkit-backdrop-filter: blur(20px) saturate(1.35);
+    padding: 7px 15px;
+    border-radius: var(--r-pill);
+    background: rgba(16, 18, 24, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--glass-edge);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07);
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em;
-    text-transform: uppercase; color: var(--paper-faint);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    white-space: nowrap;
   }
-}
-</style>
-<script>
-/* ============================================================
-   ANIMATION PROTOTYPE 2026-12-23 · gate for the Anime.js layer
-   This bootstrap is part of the animation module itself: it adds
-   .nb-anim to <html> before the body parses, so the prototype CSS
-   at the end of this head can hold the hero elements at their
-   entrance start states with no flash of the finished page.
-   - No JS: the class is never added, nothing is ever hidden.
-   - Reduced motion: the class is never added; the page is the
-     live page, exactly.
-   - Library failure: the module at the end of the body removes
-     the class again, and the watchdog below does the same if the
-     module never runs at all. A CDN outage cannot blank the page.
-   ============================================================ */
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('nb-anim');
-  window.__nbAnimGate = true;
-  window.__nbAnimWatchdog = setTimeout(function () {
-    if (!window.__nbAnimLive) {
-      document.documentElement.classList.remove('nb-anim');
-      /* The page is static now. If the module still arrives later,
-         it checks this flag and leaves the page alone. */
-      window.__nbAnimExpired = true;
+
+  @media (max-width: 640px) {
+    .hero { padding: var(--s4) 0 var(--s5); align-items: start; }
+    .optical-meta { gap: 10px; padding: 6px 12px; font-size: 10px; letter-spacing: 0.14em; }
+    .optical-meta span.sep { width: 8px; }
+    .flagship { padding: var(--s3); }
+    .flagship .card-vec { width: 150px; height: 150px; opacity: 0.22; }
+    .frame-note span { font-size: 9.5px; letter-spacing: 0.13em; padding: 7px 12px; }
+  }
+
+  /* Today in Abilene: clean dark ink stage with bespoke per-card vector graphics */
+  .today-wrap {
+    position: relative;
+    padding-top: var(--s3);
+    scroll-margin-top: 84px;
+  }
+  .today-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+  }
+  .today-head::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 64px; height: 1px;
+    background: var(--gold);
+  }
+  .today-head .coords {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+    white-space: nowrap;
+  }
+  .today-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s2);
+  }
+  .today-cell {
+    display: block;
+    text-decoration: none;
+    padding: var(--s3);
+    background: rgba(20, 22, 29, 0.86);
+    border: 1px solid rgba(201, 162, 39, 0.36);
+    border-radius: var(--r-lg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 18px 36px -22px rgba(0, 0, 0, 0.55);
+    transition: border-color var(--dur-ui) var(--ease-out);
+  }
+  .today-cell > *:not(.reticle-tick):not(.card-vec) { position: relative; z-index: 1; }
+  .today-cell .card-vec {
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 112px;
+    height: 112px;
+    opacity: 0.42;
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+  .today-cell.solar-card .card-vec {
+    width: 132px;
+    height: 92px;
+    right: 14px;
+    top: auto;
+    bottom: 10px;
+    transform: none;
+  }
+  .today-cell:hover {
+    border-color: rgba(232, 179, 60, 0.72);
+  }
+  .today-cell:hover .card-vec { opacity: 0.82; }
+  .today-cell:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  .today-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .today-main {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 540;
+    line-height: 1.25;
+    margin-top: 8px;
+    color: var(--paper);
+  }
+  .today-sub {
+    display: block;
+    font-size: 13.5px;
+    color: var(--paper-dim);
+    margin-top: 6px;
+    line-height: 1.45;
+    max-width: 72%;
+  }
+  @media (max-width: 680px) {
+    .today-grid { gap: var(--s1); }
+    .today-cell { padding: 14px 12px 16px; }
+    .today-label { font-size: 10px; letter-spacing: 0.2em; padding-right: 40px; }
+    .today-main { font-size: 15.5px; margin-top: 10px; }
+    .today-sub { font-size: 12px; max-width: 100%; }
+    .today-head .coords { display: none; }
+    .today-cell .card-vec {
+      width: 34px;
+      height: 34px;
+      top: 10px;
+      right: 10px;
+      transform: none;
+      opacity: 0.78;
     }
-  }, 6000); /* CHANGE-ME: takeover deadline for the Anime module, ms */
-}
-</script>
-<style>
-/* ============================================================
-   ANIMATION PROTOTYPE 2026-12-23 · Anime.js layer CSS
-   Every rule is gated on html.nb-anim (JS on, motion allowed) or
-   html.nb-anim-live (the library loaded and the layer is running).
-   With no JS, a failed CDN, or reduced motion, none of this
-   applies and the page renders exactly as the live page does.
-   ============================================================ */
-@layer motion {
-  /* Entrance start states: held by CSS until the timeline sets its
-     own inline states and plays. The module releases each element
-     as its turn comes. */
-  html.nb-anim .ticker,
-  html.nb-anim .hero .eyebrow,
-  html.nb-anim .flagship,
-  html.nb-anim .frame-note { opacity: 0; }
-  html.nb-anim .hero h1 { opacity: 0; animation: none; } /* split lines take over from headline-in */
-  html.nb-anim .hero-rule { opacity: 0; }                /* the drawable draws it in */
-
-  /* The gold rule is an inline SVG in this prototype (was a div):
-     same 64px by 1px footprint, same gold, drawn by Anime. */
-  .hero-rule { background: none; display: block; }
-  .hero-rule line { stroke: var(--gold); }
-
-  /* Once the Anime layer is live it owns .reveal and .progress:
-     the legacy CSS transition, the scroll-driven rise animation,
-     and the CSS scroll-timeline progress fill all stand down so
-     nothing double-drives the same properties. */
-  html.nb-anim-live .reveal,
-  html.nb-anim-live .reveal.in {
-    animation: none !important;
-    transition: none !important;
+    .today-cell.solar-card .card-vec {
+      width: 44px;
+      height: 28px;
+      top: 10px;
+      bottom: auto;
+      right: 10px;
+      opacity: 0.78;
+    }
   }
-  html.nb-anim-live .progress { animation: none !important; }
 
-  /* The row sheen: the legacy hover keyframes animate the sweep
-     directly; under the Anime layer the sweep position belongs to
-     the animatable, and the sheen stays lit while it settles home. */
-  html.nb-anim-live .entry:hover::before,
-  html.nb-anim-live .entry:focus-visible::before { animation: none; }
-  html.nb-anim-live .entry.sheen-on::before { opacity: 1; }
+  /* Index section */
+  .index { padding: var(--s2) 0 var(--s6); }
+  .index-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+  }
+  .index-head::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 84px; height: 1px;
+    background: var(--gold);
+  }
+  .index-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 30px);
+    font-weight: 520;
+  }
+  .index-head .hint {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+  }
+  @media (max-width: 720px) {
+    .index-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .index-head .hint { display: none; }
+  }
 
-  /* Parallax headroom: the hero media layer runs 64px tall at both
-     ends so its scroll travel never uncovers an edge.
-     CHANGE-ME: keep this at or above the parallax travel below. */
-  html.nb-anim-live .hero-media { inset: -64px 0; }
-}
-</style>
-</head>
-<body id="top">
-<div class="ambient" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true"></div>
-
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">Northbrand <em>Collective</em></a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#photography">Photography</a>
-      <a href="#everyday">Everyday</a>
-      <a href="#reference">Reference and Tools</a>
-      <a href="#private">Private</a>
-    </nav>
-    <div class="clock">Abilene&nbsp; <b id="clock">--:--</b>&nbsp; CT</div>
-  </div>
-</header>
-
-<!-- WHAT'S NEW TICKER (prototype 2026-12-06): newest changes across the Collective, scrolling.
-     CHANGE-ME: the hub data pass rewrites the three items in BOTH groups (the second is the loop duplicate). -->
-<div class="ticker" role="region" aria-label="What's new across the Collective">
-  <span class="ticker-label">What's new</span>
-  <div class="ticker-view">
-    <div class="ticker-track">
-      <span class="tk-group">
-      <a class="tk-item" href="https://weekend.northbrand.net"><span class="tk-date">Dec 25</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
-      <span class="tk-sep" aria-hidden="true">·</span>
-      <a class="tk-item" href="https://stocks.northbrand.net"><span class="tk-date">Dec 22</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
-      <span class="tk-sep" aria-hidden="true">·</span>
-      <a class="tk-item" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 18</span><span><strong>Wylie Colorguard Digest</strong>: schedule and posts refreshed</span></a>
-      <span class="tk-sep" aria-hidden="true">·</span>
-      </span>
-      <span class="tk-group tk-dup" aria-hidden="true">
-      <a class="tk-item" tabindex="-1" href="https://weekend.northbrand.net"><span class="tk-date">Dec 25</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
-      <span class="tk-sep" aria-hidden="true">·</span>
-      <a class="tk-item" tabindex="-1" href="https://stocks.northbrand.net"><span class="tk-date">Dec 22</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
-      <span class="tk-sep" aria-hidden="true">·</span>
-      <a class="tk-item" tabindex="-1" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 18</span><span><strong>Wylie Colorguard Digest</strong>: schedule and posts refreshed</span></a>
-      <span class="tk-sep" aria-hidden="true">·</span>
-      </span>
-    </div>
-  </div>
-</div>
-
-<section class="hero" id="photography">
-  <!-- Glass Card refraction filter (21st, adapted): the flagship rim samples
-       this displacement. Only Chromium composites it in backdrop-filter;
-       everywhere else the @supports gate keeps the plain rim. -->
-  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0">
-    <defs>
-      <filter id="glass-rim" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.024" numOctaves="2" seed="7" result="noise"/>
-        <feGaussianBlur in="noise" stdDeviation="1.4" result="soft"/>
-        <feDisplacementMap in="SourceGraphic" in2="soft" scale="24" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-  <div class="hero-media">
-    <img id="hero-poster" src="aperture-hero.jpg" alt="Royal Street, New Orleans, photographed in black and white">
-    <!-- Three.js canvas is inserted here by the script at the bottom -->
-  </div>
-  <div class="hero-shade"></div>
-  <div class="iris" aria-hidden="true">
-    <svg viewBox="0 0 600 600" fill="none">
-      <g class="par-b"><g class="layer spin-b">
-        <circle cx="300" cy="300" r="286" stroke="#c9a227" stroke-opacity="0.16" stroke-width="1"/>
-        <circle cx="300" cy="300" r="286" stroke="#c9a227" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 14"/>
-      </g></g>
-      <g class="par-a"><g class="layer spin-a">
-        <circle cx="300" cy="300" r="238" stroke="#c9a227" stroke-opacity="0.28" stroke-width="1"/>
-        <g stroke="#c9a227" stroke-opacity="0.5" stroke-width="1.5">
-          <line x1="300" y1="62" x2="300" y2="86"/><line x1="300" y1="514" x2="300" y2="538"/>
-          <line x1="62" y1="300" x2="86" y2="300"/><line x1="514" y1="300" x2="538" y2="300"/>
-          <line x1="132" y1="132" x2="149" y2="149"/><line x1="451" y1="451" x2="468" y2="468"/>
-          <line x1="468" y1="132" x2="451" y2="149"/><line x1="149" y1="451" x2="132" y2="468"/>
-        </g>
-      </g></g>
-      <circle cx="300" cy="300" r="196" stroke="#c9a227" stroke-opacity="0.14" stroke-width="10"/>
-    </svg>
-  </div>
-  <div class="wrap hero-in">
-    <p class="eyebrow">Abilene, Texas</p>
-    <h1>Northbrand Aperture</h1>
-    <svg class="hero-rule" width="64" height="1" viewBox="0 0 64 1" aria-hidden="true" focusable="false"><line x1="0" y1="0.5" x2="64" y2="0.5" stroke-width="1"/></svg>
-    <article class="flagship">
-      <p class="eyebrow">Photography, the flagship</p>
-      <p class="lede">Black and white, mostly. Leica in hand, Abilene underfoot. Real people, real places, nothing staged.</p>
-      <p class="by">The photography of Brandon Parish</p>
-      <div class="flagship-row">
-        <a class="btn" href="https://northbrandaperture.net">Enter the gallery</a>
-        <span class="domain">northbrandaperture.net</span>
-      </div>
-    </article>
-    <p class="frame-note"><span>Frame 01 · Royal Street, New Orleans</span></p>
-  </div>
-</section>
-
-
-<style>
-/* ---------- INDEX: one panel system, one row system, no exceptions ---------- */
-@layer layout {
-  .index { padding: var(--s6) 0 var(--s8); }
-  .index-head { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s3); }
-  .index-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 520; }
-
-  /* Plate switcher (21st Glide Pill Tabs, adapted): a glass track of tabs
-     where a solid gold indicator glides behind the chosen tab and a faint
-     gold wash glides behind the hovered or focused one. The source is a
-     React component in light-dark() neutrals; here it is hand-rolled in
-     the hub tokens: the indicator takes the house button pairing (gold
-     fill, ink text), the track takes the hub glass and hairline.
-     CHANGE-ME: glide speed below; tab labels and targets live in the
-     markup (data-filter on each button, data-plate on each section). */
+  /* Glide pill tabs */
   .pillnav {
-    position: relative; display: flex; gap: 4px;
-    width: fit-content; max-width: 100%;
-    overflow-x: auto; scrollbar-width: none;
+    position: relative;
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
     padding: 4px;
-    background: var(--glass);
-    backdrop-filter: blur(20px) saturate(1.35);
-    -webkit-backdrop-filter: blur(20px) saturate(1.35);
-    border: 1px solid var(--hairline); border-radius: var(--r-pill);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
+    background: rgba(20, 22, 29, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-pill);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
   .pillnav::-webkit-scrollbar { display: none; }
-  .pillnav .pill-ind, .pillnav .pill-glide {
-    position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: 0;
-    border-radius: var(--r-pill); pointer-events: none; opacity: 0;
+  @media (max-width: 560px) {
+    .pillnav {
+      padding-right: 18px;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+    }
+    .pillnav button {
+      padding: 0 12px;
+      font-size: 13px;
+    }
   }
-  /* The selection glides on transform and width only. 280ms stays inside
-     the DNA 300ms ceiling; the source used 380ms. CHANGE-ME: glide speed */
+  .pillnav .pill-ind,
+  .pillnav .pill-glide {
+    position: absolute;
+    top: 4px; left: 0;
+    height: calc(100% - 8px);
+    width: 0;
+    border-radius: var(--r-pill);
+    pointer-events: none;
+    opacity: 0;
+  }
   .pillnav .pill-ind {
     background: var(--gold);
     transition: transform 280ms var(--ease-inout), width 280ms var(--ease-inout), opacity 160ms var(--ease-out);
   }
   .pillnav .pill-glide {
-    background: oklch(from var(--gold) l c h / 0.13);
-    transition: transform 240ms var(--ease-out), width 240ms var(--ease-out), opacity 160ms var(--ease-out);
+    background: rgba(201, 162, 39, 0.14);
+    transition: transform 220ms var(--ease-out), width 220ms var(--ease-out), opacity 160ms var(--ease-out);
   }
-  .pillnav .pill-ind.on, .pillnav .pill-glide.on { opacity: 1; }
+  .pillnav .pill-ind.on,
+  .pillnav .pill-glide.on { opacity: 1; }
   .pillnav button {
-    position: relative; z-index: 1; flex: none;
-    min-height: 44px; padding: 0 18px; /* DNA section 8: pill tap targets run at least 44px tall */
-    border: 0; border-radius: var(--r-pill); background: transparent; cursor: pointer;
-    font-family: var(--font-ui); font-size: 14px; font-weight: 500; white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    flex: none;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
     color: var(--paper-dim);
     transition: color var(--dur-ui) var(--ease-out);
   }
   .pillnav button:hover { color: var(--paper); }
   .pillnav button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
-  .pillnav button[aria-selected="true"]:hover { color: var(--ink); }
   .pillnav button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
-  /* The switcher hides the plates it filters out */
-  .plate[hidden] { display: none; }
+  @media (max-width: 560px) {
+    .pillnav {
+      padding-right: 20px;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+    }
+    .pillnav button {
+      padding: 0 12px;
+      font-size: 13px;
+    }
+  }
 
-  /* Plate panels: identical padding, identical header grid, every time */
+  /* Plate panels */
+  .plate[hidden] { display: none; }
   .plate {
-    margin-top: var(--s4);
-    background: var(--glass);
-    backdrop-filter: blur(20px) saturate(1.35);
-    -webkit-backdrop-filter: blur(20px) saturate(1.35);
-    border: 1px solid var(--hairline); border-radius: var(--r-lg);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 18px 44px oklch(0 0 0 / 0.32);
+    margin-top: var(--s3);
+    scroll-margin-top: 84px;
+    background: rgba(20, 22, 29, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(201, 162, 39, 0.36);
+    border-radius: var(--r-lg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 26px 56px -28px rgba(0, 0, 0, 0.58);
     padding: var(--s3) var(--s3) var(--s2);
   }
+  .plate > *:not(.reticle-tick):not(.plate-grid-bg) { position: relative; z-index: 1; }
   .plate-head {
-    display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--s2);
-    padding-bottom: var(--s2); border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: var(--s2);
+    padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+  }
+  .plate-head::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 48px; height: 1px;
+    background: var(--gold);
   }
   .plate-head .ph-left { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; }
-  .plate-head .ph-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
-  .plate-head .ph-name { font-family: var(--font-display); font-size: 19px; font-weight: 540; }
-  .plate-head .ph-range { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; color: var(--paper-faint); }
-  .plate-note { color: var(--paper-dim); font-size: 14.5px; padding-top: var(--s2); }
+  .plate-head .ph-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .plate-head .ph-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 540;
+  }
+  .plate-head .ph-range {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--paper-faint);
+  }
+  .plate-note {
+    color: var(--paper-dim);
+    font-size: 14.5px;
+    padding-top: var(--s2);
+  }
 
-  /* Entry rows: one grid for every row on the page.
-     number | title block | arrow, baselines shared across all rows. */
+  /* Entry rows: text on left, bespoke vector motif cleanly on right, zero layout shift */
   .entry {
-    display: grid; grid-template-columns: 52px 1fr 28px; align-items: baseline;
+    display: grid;
+    grid-template-columns: 52px 1fr 28px;
+    align-items: baseline;
     column-gap: var(--s2);
     padding: var(--s3) var(--s1);
-    text-decoration: none; position: relative; isolation: isolate;
+    text-decoration: none;
+    position: relative;
+    isolation: isolate;
     border-bottom: 1px solid var(--hairline);
   }
   .entry:last-child { border-bottom: 0; }
+  .entry > span:not(.entry-vec) { position: relative; z-index: 1; }
   .entry .num {
-    font-family: var(--font-display); font-size: 19px; font-weight: 400;
-    color: var(--paper-faint); font-variant-numeric: tabular-nums;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--paper-faint);
+    font-variant-numeric: tabular-nums;
     transition: color var(--dur-ui) var(--ease-out);
   }
   .entry h3 {
-    font-family: var(--font-display); font-size: clamp(21px, 3.4vw, 26px);
-    font-weight: 520; line-height: 1.15; letter-spacing: -0.005em;
+    font-family: var(--font-display);
+    font-size: clamp(21px, 3.2vw, 26px);
+    font-weight: 520;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    padding-right: 112px;
   }
-  .entry p { color: var(--paper-dim); font-size: 15px; line-height: 1.45; margin-top: 4px; max-width: 56ch; }
+  .entry p {
+    color: var(--paper-dim);
+    font-size: 15px;
+    line-height: 1.45;
+    margin-top: 4px;
+    max-width: 52ch;
+    padding-right: 12px;
+  }
   .entry .url {
-    display: block; margin-top: 8px;
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.26em;
-    /* Unslop fix (audit 14): gold-deep measured about 4.1 to 1 at 11px on
-       ink; gold clears AA at about 7 to 1 and is the hover color already */
-    text-transform: uppercase; color: var(--gold);
-    transition: color var(--dur-ui) var(--ease-out);
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
   }
-
-  /* Status line under each entry (prototype 2026-12-06).
-     CHANGE-ME: the hub data pass rewrites these lines; keep them one short fact. */
   .entry .status {
-    display: flex; align-items: center; gap: 8px; margin-top: 8px;
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--paper-faint);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper-faint);
   }
   .entry .status .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
-  .entry .status.standing .dot { background: transparent; border: 1px solid var(--paper-faint); width: 5px; height: 5px; }
-
-  /* What's New ticker (prototype 2026-12-06): scrolling band under the top bar.
-     CHANGE-ME: the hub data pass rewrites the three items; the second group is a loop duplicate. */
-  .ticker { display: flex; align-items: stretch; background: var(--ink-2); border-bottom: 1px solid var(--hairline); }
-  .ticker-label { flex: none; display: flex; align-items: center; padding: 8px 16px; background: var(--gold); color: var(--ink); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
-  .ticker-view { flex: 1; display: flex; align-items: center; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
-  .ticker-track { display: flex; width: max-content; white-space: nowrap; animation: ticker-scroll 55s linear infinite; }
-  .tk-group { display: flex; align-items: center; }
-  .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
-  .tk-item { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px; color: var(--paper-dim); font-size: 13.5px; text-decoration: none; }
-  .tk-item strong { color: var(--paper); font-weight: 600; }
-  .tk-date { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-  .tk-sep { color: var(--gold-deep); padding: 0 4px; }
-  @keyframes ticker-scroll { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) {
-    .ticker-track { animation: none; }
-    .ticker-view { overflow-x: auto; }
-    .tk-dup { display: none; }
+  .entry .status.standing .dot {
+    background: transparent;
+    border: 1px solid var(--paper-faint);
+    width: 5px; height: 5px;
   }
-
-  /* Footer socials (prototype 2026-12-06): minimal icons, quiet until
-     hover. Round two moves them into the footer bar, beside the lockup. */
-  .socials { display: flex; gap: var(--s1); }
-  .socials a { color: var(--paper-faint); display: inline-flex; padding: 8px; border-radius: 10px; transition: color var(--dur-ui) var(--ease-out); }
-  .socials a:hover, .socials a:focus-visible { color: var(--gold); }
-  .socials a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-  .socials svg { width: 19px; height: 19px; display: block; }
-
-  /* Today in Abilene (prototype 2026-12-06): one glance under the hero.
-     CHANGE-ME: the morning data pass rewrites the cells daily. */
-  .today { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2); padding-top: var(--s5); }
-  .today-cell {
-    display: block; text-decoration: none; padding: var(--s3);
-    background: var(--glass); border: 1px solid var(--hairline); border-radius: var(--r-lg);
-    backdrop-filter: blur(20px) saturate(1.35); -webkit-backdrop-filter: blur(20px) saturate(1.35);
-  }
-  .today-label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); }
-  .today-main { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 540; line-height: 1.25; margin-top: 8px; color: var(--paper); }
-  .today-sub { display: block; font-size: 13.5px; color: var(--paper-dim); margin-top: 4px; line-height: 1.45; }
-  .today-cell:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-  /* Phones (Brandon, 2026-12-06): the two cells stay side by side and
-     tighten to fit instead of stacking. CHANGE-ME: the fit math lives
-     here. At a 390px viewport the wrap is 350, so each cell's content
-     box is 137px (8 gap, 16 padding, 1 border per side); the longest
-     value, "High 62° · Low 36°", measures 131px in Fraunces 540 at
-     15px, so 15px is the value size on phones. At 384px and under it
-     steps to 13.5px (118px), which holds down to a 360px viewport. */
-  @media (max-width: 640px) {
-    .today { gap: var(--s1); }
-    .today-cell { padding: var(--s2); }
-    .today-main { font-size: 15px; }
-  }
-  @media (max-width: 384px) {
-    .today-main { font-size: 13.5px; }
-  }
-
   .entry .arrow {
-    font-size: 19px; color: var(--paper-faint); justify-self: end;
-    transition: transform var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+    font-size: 19px;
+    color: var(--paper-faint);
+    justify-self: end;
+    transition: color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
   }
-  /* Sheen sweep + lift on hover/focus, same for every entry */
   .entry::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px;
-    background: linear-gradient(100deg, transparent 30%, oklch(from var(--gold) l c h / 0.09) 50%, transparent 70%);
-    background-size: 220% 100%; background-position: calc(var(--sheen-x) * 1%) 0;
-    opacity: 0; transition: opacity var(--dur-ui) var(--ease-out);
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 12px;
+    background: linear-gradient(100deg, transparent 28%, rgba(201, 162, 39, 0.10) 50%, transparent 72%);
+    background-size: 220% 100%;
+    background-position: calc(var(--sheen-x) * 1%) 0;
+    opacity: 0;
+    transition: opacity var(--dur-ui) var(--ease-out);
   }
-  .entry:hover::before, .entry:focus-visible::before { opacity: 1; animation: sheen 900ms var(--ease-out); }
-  @keyframes sheen { from { background-position: 120% 0; } to { background-position: -20% 0; } }
-  .entry:hover .num, .entry:focus-visible .num { color: var(--gold); }
-  .entry:hover .url, .entry:focus-visible .url { color: var(--gold); }
-  .entry:hover .arrow, .entry:focus-visible .arrow { transform: translateX(4px); color: var(--gold); }
+  .entry:hover::before,
+  .entry:focus-visible::before,
+  .entry.sheen-on::before { opacity: 1; }
+  .entry:hover .num,
+  .entry:focus-visible .num { color: var(--gold-bright); }
+  .entry:hover .arrow,
+  .entry:focus-visible .arrow { color: var(--gold); transform: translateX(4px); }
   .entry:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; border-radius: 12px; }
-  @media (max-width: 560px) {
-    .entry { grid-template-columns: 40px 1fr 22px; padding: var(--s3) 0; }
-    .plate { padding: var(--s3) var(--s2) var(--s1); }
-    /* Index head stacks on phones: eyebrow on its own line, never wrapped */
-    .index-head { flex-direction: column; align-items: flex-start; gap: var(--s1); }
-    .index-head .eyebrow { white-space: nowrap; }
-  }
-}
 
-/* ---------- FOOTER ---------- */
-@layer layout {
-  footer { padding: var(--s6) 0 var(--s8); }
-  /* Footer (21st Minimal Two-Column Footer, adapted): a brand block,
-     then a hairline bar carrying the lockup and the socials. The source
-     is a React and Tailwind footer for a template shop. NOT taken: its
-     tagline paragraph and author credit (DESIGN.md allows no descriptive
-     paragraph in or above the footer), its logo image (the hub wordmark
-     is type, not a picture), and its Geneva line (the colophon states
-     the place, once). CHANGE-ME (2026-12-10, Brandon's call at go-live):
-     the source's second column, a Navigate list mirroring the top bar
-     anchors, was removed before shipping; the top bar already carries
-     those anchors, so the footer is one brand block over the bar. If a
-     second column ever returns, restore a flex row on .foot-cols. */
-  .foot-cols {
-    display: block;
+  @media (max-width: 560px) {
+    .entry { grid-template-columns: 38px 1fr 22px; padding: var(--s3) 0; }
+    .entry h3 { padding-right: 84px; }
+    .entry p { padding-right: 0; font-size: 14.5px; }
+    .plate { padding: var(--s3) var(--s2) var(--s1); }
+  }
+
+  /* Footer / Colophon with centered closing meridian mark */
+  footer {
+    padding: var(--s2) 0 var(--s8);
+    position: relative;
+  }
+  .colophon-mark {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--s4);
+    color: var(--gold);
+  }
+  .colophon-mark svg {
+    width: 64px;
+    height: 64px;
+    opacity: 0.68;
   }
   .foot-wordmark {
-    font-family: var(--font-display); font-size: 22px; font-weight: 560;
-    text-decoration: none; white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 560;
+    text-decoration: none;
+    white-space: nowrap;
   }
   .foot-wordmark em { font-style: normal; color: var(--gold); }
-  /* Unslop fix (audit 6): the colophon is a place line, not emphasis; roman, not italic */
-  footer .colophon { font-family: var(--font-display); font-size: 17px; color: var(--paper-dim); margin-top: var(--s1); }
-  footer .lockup a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-radius: 4px; }
+  footer .colophon {
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--paper-dim);
+    margin-top: var(--s1);
+  }
   .foot-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: var(--s2); flex-wrap: wrap;
-    margin-top: var(--s4); padding-top: var(--s3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    flex-wrap: wrap;
+    margin-top: var(--s4);
+    padding-top: var(--s3);
     border-top: 1px solid var(--hairline);
   }
   footer .lockup { font-size: 13.5px; color: var(--paper-faint); }
   footer .lockup a { color: var(--gold); text-decoration: none; }
   footer .lockup a:hover { text-decoration: underline; }
+  footer .lockup a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-radius: 4px; }
+  .socials { display: flex; gap: var(--s1); }
+  .socials a {
+    color: var(--paper-faint);
+    display: inline-flex;
+    padding: 8px;
+    border-radius: 10px;
+    transition: color var(--dur-ui) var(--ease-out);
+  }
+  .socials a:hover,
+  .socials a:focus-visible { color: var(--gold); }
+  .socials a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  .socials svg { width: 19px; height: 19px; display: block; }
   @media (max-width: 560px) {
     .foot-bar { flex-direction: column; align-items: flex-start; }
   }
 }
 
-/* ---------- V4 LIQUID GLASS: one glass recipe, deepened everywhere ----
-   Overrides layer wins over the layout rules above by design.
-   Every glass surface gets: stronger blur and saturation, the gold edge,
-   a specular top highlight, a soft offset shadow, and a light pool that
-   follows the pointer (--mx / --my set by the script, pointer-fine only). */
+/* ---------- OVERRIDES: specular pointer pool ---------- */
 @layer overrides {
-  .topbar, .flagship, .plate, .today-cell {
-    backdrop-filter: blur(22px) saturate(1.45);
-    -webkit-backdrop-filter: blur(22px) saturate(1.45);
-    background-image: radial-gradient(460px circle at var(--mx, 50%) var(--my, -20%), oklch(1 0 0 / 0.075), transparent 65%);
-  }
-  .plate { border-color: var(--glass-edge); }
-  /* 21st Glass Card, adapted: its polished inner edge ring (a bright top
-     line, a hairline ring, a lit lower edge) and its layered soft shadow
-     join the hub glass. The card's hover lift is NOT taken: DNA section
-     10 forbids movement on hover. Its cyan and magenta chromatic rim is
-     NOT taken: no new hues (DESIGN.md section 2). */
-  .plate {
-    box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 0.14),
-      inset 0 0 0 1px oklch(1 0 0 / 0.05),
-      inset 0 -1px 0 oklch(1 0 0 / 0.06),
-      inset 0 -1px 0 oklch(0 0 0 / 0.25),
-      0 26px 60px -26px oklch(0 0 0 / 0.55),
-      0 24px 54px oklch(0 0 0 / 0.38);
-  }
+  .topbar,
+  .flagship,
+  .plate,
   .today-cell {
-    /* Detector pass: the glance row keeps the inner ring and one tight,
-       soft shadow layer. The wide 60px layer stays on the plates and the
-       flagship, the panels that earn it. */
-    box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 0.14),
-      inset 0 0 0 1px oklch(1 0 0 / 0.05),
-      inset 0 -1px 0 oklch(1 0 0 / 0.06),
-      0 10px 26px -18px oklch(0 0 0 / 0.45);
-  }
-  .flagship {
-    box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 0.16),
-      inset 0 0 0 1px oklch(1 0 0 / 0.06),
-      inset 0 -1px 0 oklch(1 0 0 / 0.07),
-      inset 0 -1px 0 oklch(0 0 0 / 0.25),
-      0 30px 70px oklch(0 0 0 / 0.46);
-  }
-  /* The refractive rim: a 12px ring at the flagship's edge whose backdrop
-     is displaced by the SVG filter in the hero markup, so the photograph
-     visibly bends at the rim. Chromium composites an SVG filter inside
-     backdrop-filter; the @supports gate below means every other engine
-     simply never paints this layer and keeps the plain rim above. */
-  @supports (backdrop-filter: url("#glass-rim")) or (-webkit-backdrop-filter: url("#glass-rim")) {
-    .flagship::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit;
-      padding: 12px; box-sizing: border-box; pointer-events: none;
-      -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-      -webkit-mask-clip: content-box, border-box;
-      -webkit-mask-composite: xor;
-      mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
-      mask-clip: content-box, border-box;
-      mask-composite: exclude;
-      backdrop-filter: url("#glass-rim") blur(1px) saturate(1.6) brightness(1.06);
-      -webkit-backdrop-filter: url("#glass-rim") blur(1px) saturate(1.6) brightness(1.06);
-    }
-  }
-  /* Hero masthead drifts up and settles back as you scroll past (progressive) */
-  @supports (animation-timeline: scroll()) {
-    .hero-in { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 62vh; }
-    @keyframes hero-out { to { transform: translateY(-26px); opacity: 0.25; } }
+    background-image: radial-gradient(460px circle at var(--mx, 50%) var(--my, -20%), rgba(236, 233, 223, 0.06), transparent 65%);
   }
 }
 
-/* ---------- MOTION: reveals, transitions, reduced motion ---------- */
+/* ---------- MOTION: gated initial states only ---------- */
 @layer motion {
-  /* Reveal system: content is VISIBLE by default. Only when JS is running
-     (html.js) do elements start hidden, and the observer reveals them.
-     A no-JS or failed-JS page is therefore never blank. */
-  html.js .reveal { opacity: 0; transform: translateY(18px); filter: blur(6px); }
-  html.js .reveal.in {
-    opacity: 1; transform: none; filter: blur(0);
-    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out), filter var(--dur-reveal) var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 70ms);
+  html.nb-boot .topbar,
+  html.nb-boot .ticker,
+  html.nb-boot .hero .eyebrow,
+  html.nb-boot .optical-meta,
+  html.nb-boot .flagship,
+  html.nb-boot .frame-note {
+    opacity: 0;
   }
-  /* Native scroll-driven reveals where supported: same end state */
-  @supports (animation-timeline: view()) {
-    html.js .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-    html.js .reveal.in { animation: none; }  /* observer path wins once fired */
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
-  }
+  html.nb-boot .hero h1 .line-inner { transform: translateY(112%); }
+  html.nb-boot .hero-rule { opacity: 0; }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    html.js .reveal { opacity: 1; transform: none; filter: none; }
-    .ambient::before, .ambient::after { animation: none; }
+    .entry-vec,
+    .card-vec,
+    #stage3d canvas { transition: none; }
   }
 }
 </style>
+</head>
+<body id="top">
+<!-- Static poster fallback underneath the WebGL stage -->
+<div class="poster-fallback" aria-hidden="true">
+  <img id="hero-poster" src="aperture-hero.jpg" alt="">
+</div>
 
-<!-- TODAY IN ABILENE (prototype 2026-12-06): one glance, rewritten daily by the morning data pass. -->
-<section class="today wrap reveal" aria-label="Today in Abilene">
-  <a class="today-cell" href="https://weather.northbrand.net">
-    <span class="today-label">Abilene now</span>
-    <span class="today-main">60° · Sunny</span>
-    <span class="today-sub">Wind NNW 18 mph, gusts to 29</span>
-  </a>
-  <a class="today-cell" href="https://weather.northbrand.net">
-    <span class="today-label">Today</span>
-    <span class="today-main">High 62° · Low 36°</span>
-    <span class="today-sub">Sunset 17:33 · no rain expected</span>
-  </a>
-</section>
+<!-- Persistent Three.js stage: Leica Q3 hero iris + serene meridian spine & dust below -->
+<div id="stage3d" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
 
-<main class="index wrap" id="index">
-  <div class="index-head reveal">
-    <p class="eyebrow">The index</p>
-    <h2>Everything, in order</h2>
+<div class="page-shell">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">Northbrand <em>Collective</em></a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#photography">Photography</a>
+        <a href="#everyday">Everyday</a>
+        <a href="#reference">Reference and Tools</a>
+        <a href="#private">Private</a>
+      </nav>
+      <div class="clock">Abilene&nbsp; <b id="clock">--:--</b>&nbsp; CT</div>
+    </div>
+  </header>
+
+  <!-- WHAT'S NEW TICKER: CHANGE-ME: the hub data pass rewrites the three items in BOTH groups (the second is the loop duplicate). -->
+  <div class="ticker" role="region" aria-label="What's new across the Collective">
+    <span class="ticker-label">What's new</span>
+    <div class="ticker-view">
+      <div class="ticker-track">
+        <span class="tk-group">
+          <a class="tk-item" href="https://weekend.northbrand.net"><span class="tk-date">Dec 25</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
+          <span class="tk-sep" aria-hidden="true">·</span>
+          <a class="tk-item" href="https://stocks.northbrand.net"><span class="tk-date">Dec 22</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
+          <span class="tk-sep" aria-hidden="true">·</span>
+          <a class="tk-item" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 18</span><span><strong>Wylie Colorguard Digest</strong>: schedule and posts refreshed</span></a>
+          <span class="tk-sep" aria-hidden="true">·</span>
+        </span>
+        <span class="tk-group tk-dup" aria-hidden="true">
+          <a class="tk-item" tabindex="-1" href="https://weekend.northbrand.net"><span class="tk-date">Dec 25</span><span><strong>Abilene Weekend</strong>: this weekend's events posted</span></a>
+          <span class="tk-sep" aria-hidden="true">·</span>
+          <a class="tk-item" tabindex="-1" href="https://stocks.northbrand.net"><span class="tk-date">Dec 22</span><span><strong>Stocks</strong>: watchlist prices and notes refreshed</span></a>
+          <span class="tk-sep" aria-hidden="true">·</span>
+          <a class="tk-item" tabindex="-1" href="https://colorguard.northbrand.net"><span class="tk-date">Dec 18</span><span><strong>Wylie Colorguard Digest</strong>: schedule and posts refreshed</span></a>
+          <span class="tk-sep" aria-hidden="true">·</span>
+        </span>
+      </div>
+    </div>
   </div>
 
-  <!-- Plate switcher (21st Glide Pill Tabs, adapted; see the pillnav CSS
-       and section 6 of the behaviour script). Choosing a plate filters the
-       index to that plate; All plates restores the full index.
-       CHANGE-ME: labels here; each button's data-filter must match a
-       section's data-plate below. -->
-  <div class="pillnav reveal" role="tablist" aria-label="Plates to show">
-    <span class="pill-glide" aria-hidden="true"></span>
-    <span class="pill-ind" aria-hidden="true"></span>
-    <button type="button" role="tab" id="tab-all" data-filter="all" aria-selected="true">All plates</button>
-    <button type="button" role="tab" id="tab-everyday" data-filter="everyday" aria-selected="false" tabindex="-1">Everyday</button>
-    <button type="button" role="tab" id="tab-reference" data-filter="reference" aria-selected="false" tabindex="-1">Reference and tools</button>
-    <button type="button" role="tab" id="tab-private" data-filter="private" aria-selected="false" tabindex="-1">Behind the login</button>
+  <!-- HERO: Leica Q3 Summilux 28mm f/1.7 ASPH. full open, closes smoothly on scroll -->
+  <section class="hero" id="photography">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Abilene, Texas</p>
+      <h1>
+        <span class="line-mask"><span class="line-inner">Northbrand</span></span>
+        <span class="line-mask"><span class="line-inner">Aperture</span></span>
+      </h1>
+      <svg class="hero-rule" viewBox="0 0 84 2" aria-hidden="true" focusable="false">
+        <line x1="42" y1="1" x2="0" y2="1"/>
+        <line x1="42" y1="1" x2="84" y2="1"/>
+      </svg>
+      <p class="optical-meta" aria-hidden="true">
+        <span>28mm</span>
+        <span class="sep"></span>
+        <b id="hud-fstop">f/1.7</b>
+        <span class="sep"></span>
+        <span>Summilux</span>
+      </p>
+
+      <article class="flagship vec-card">
+        <span class="reticle-tick tl" aria-hidden="true"></span>
+        <span class="reticle-tick tr" aria-hidden="true"></span>
+        <span class="reticle-tick bl" aria-hidden="true"></span>
+        <span class="reticle-tick br" aria-hidden="true"></span>
+        <!-- Subtle Summilux optical ring vector layer inside flagship card -->
+        <svg class="card-vec" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true">
+          <circle cx="110" cy="110" r="82" stroke-opacity="0.55"/>
+          <circle cx="110" cy="110" r="64" stroke-dasharray="3 8" stroke-opacity="0.65"/>
+          <circle cx="110" cy="110" r="44" stroke-opacity="0.45"/>
+          <line x1="110" y1="16" x2="110" y2="42" stroke-opacity="0.55"/>
+          <line x1="16" y1="110" x2="42" y2="110" stroke-opacity="0.55"/>
+          <line x1="110" y1="110" x2="168" y2="52" stroke-dasharray="2 5" stroke-opacity="0.45"/>
+          <circle cx="110" cy="110" r="3" fill="currentColor" stroke="none"/>
+        </svg>
+        <p class="eyebrow">Photography, the flagship</p>
+        <p class="lede">Black and white, mostly. Leica in hand, Abilene underfoot. Real people, real places, nothing staged.</p>
+        <p class="by">The photography of Brandon Parish</p>
+        <div class="flagship-row">
+          <a class="btn" href="https://northbrandaperture.net">Enter the gallery</a>
+          <span class="domain">northbrandaperture.net</span>
+        </div>
+      </article>
+
+      <p class="frame-note"><span>Frame 01 · Royal Street, New Orleans</span></p>
+    </div>
+  </section>
+
+  <!-- Meridian spine bridge from Hero into Today in Abilene -->
+  <div class="spine-link" aria-hidden="true">
+    <svg viewBox="0 0 120 44">
+      <line class="draw-line" x1="60" y1="0" x2="60" y2="44" stroke-opacity="0.42" stroke-width="1"/>
+      <circle cx="60" cy="22" r="3.5" stroke-opacity="0.72" stroke-width="1"/>
+      <line x1="44" y1="22" x2="52" y2="22" stroke-opacity="0.45" stroke-width="1"/>
+      <line x1="68" y1="22" x2="76" y2="22" stroke-opacity="0.45" stroke-width="1"/>
+    </svg>
   </div>
 
-  <section class="plate reveal" id="everyday" data-plate="everyday" role="tabpanel" aria-labelledby="tab-everyday" aria-label="Plate I, Everyday boards">
-    <header class="plate-head">
-      <div class="ph-left"><span class="ph-title">Plate I</span><span class="ph-name">Everyday boards</span></div>
-      <span class="ph-range">Nº 01 – 03</span>
-    </header>
-    <p class="plate-note">Checked day to day.</p>
-    <a class="entry reveal" style="--i:0" href="https://weather.northbrand.net">
-      <span class="num">01</span>
-      <span><h3>Northbrand Weather</h3><p>Today, tonight, and the week ahead, without the noise.</p><span class="url">weather.northbrand.net</span><span class="status"><span class="dot"></span>Live conditions · updated through the day</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="entry reveal" style="--i:1" href="https://weekend.northbrand.net">
-      <span class="num">02</span>
-      <span><h3>Abilene Weekend</h3><p>The week's events, shows, and pop-ups around Abilene.</p><span class="url">weekend.northbrand.net</span><span class="status"><span class="dot"></span>Updated Friday · 08:00</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="entry reveal" style="--i:2" href="https://colorguard.northbrand.net">
-      <span class="num">03</span>
-      <span><h3>Wylie Colorguard Digest</h3><p>Schedules, deadlines, and need-to-know for the Wylie Pure Gold colorguard.</p><span class="url">colorguard.northbrand.net</span><span class="status"><span class="dot"></span>Updated today · 05:00</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
+  <!-- TODAY IN ABILENE: clean dark ink, each card carries its own weather/solar vector layer -->
+  <!-- TODAY IN ABILENE: CHANGE-ME: the morning data pass rewrites .today-main and .today-sub daily. -->
+  <section class="today-wrap wrap" id="today" aria-label="Today in Abilene">
+    <div class="today-head">
+      <p class="eyebrow">Today in Abilene</p>
+      <span class="coords">32.45°N · 99.73°W</span>
+    </div>
+    <div class="today-grid">
+      <a class="today-cell vec-card" href="https://weather.northbrand.net">
+        <span class="reticle-tick tl" aria-hidden="true"></span>
+        <span class="reticle-tick br" aria-hidden="true"></span>
+        <!-- Sun + NNW 337° wind vector dial matched to "60° Sunny · Wind NNW 18 mph" -->
+        <svg class="card-vec draw-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" stroke-opacity="0.45"/>
+          <circle cx="60" cy="60" r="36" stroke-dasharray="2 7" stroke-opacity="0.55"/>
+          <line x1="60" y1="8" x2="60" y2="18" stroke-opacity="0.75"/>
+          <line x1="60" y1="102" x2="60" y2="112" stroke-opacity="0.4"/>
+          <line x1="8" y1="60" x2="18" y2="60" stroke-opacity="0.4"/>
+          <line x1="102" y1="60" x2="112" y2="60" stroke-opacity="0.4"/>
+          <!-- NNW 337° directional wind arrow -->
+          <g transform="rotate(-23 60 60)">
+            <line x1="60" y1="92" x2="60" y2="24" stroke-width="1.35" stroke-opacity="0.92"/>
+            <polyline points="52,34 60,22 68,34" stroke-width="1.35" stroke-opacity="0.92"/>
+          </g>
+          <circle cx="60" cy="60" r="4" fill="currentColor" stroke="none" opacity="0.85"/>
+        </svg>
+        <span class="today-label">Abilene now</span>
+        <span class="today-main">60° · Sunny</span>
+        <span class="today-sub">Wind NNW 18 mph, gusts to 29</span>
+      </a>
+
+      <a class="today-cell vec-card solar-card" href="https://weather.northbrand.net">
+        <span class="reticle-tick tl" aria-hidden="true"></span>
+        <span class="reticle-tick br" aria-hidden="true"></span>
+        <!-- Solar arc & 17:33 sunset horizon vector matched to "High 62° · Low 36° · Sunset 17:33" -->
+        <svg class="card-vec draw-svg" viewBox="0 0 150 96" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <line x1="10" y1="74" x2="140" y2="74" stroke-opacity="0.45"/>
+          <line x1="75" y1="16" x2="75" y2="74" stroke-dasharray="2 5" stroke-opacity="0.32"/>
+          <path d="M22,74 Q75,2 128,74" stroke-width="1.3" stroke-opacity="0.88"/>
+          <path d="M22,74 Q75,2 108,42" stroke-opacity="0.4" stroke-width="0.9"/>
+          <!-- Peak marker (High 62°) -->
+          <circle cx="75" cy="38" r="3" fill="currentColor" stroke="none" opacity="0.4"/>
+          <circle cx="75" cy="38" r="7" stroke-opacity="0.35"/>
+          <!-- Sunset marker (17:33) -->
+          <circle cx="128" cy="74" r="4.5" fill="currentColor" stroke="none" opacity="0.92"/>
+          <circle cx="128" cy="74" r="9" stroke-opacity="0.45"/>
+          <line x1="22" y1="70" x2="22" y2="78" stroke-opacity="0.5"/>
+        </svg>
+        <span class="today-label">Today</span>
+        <span class="today-main">High 62° · Low 36°</span>
+        <span class="today-sub">Sunset 17:33 · no rain expected</span>
+      </a>
+    </div>
   </section>
 
-  <section class="plate reveal" id="reference" data-plate="reference" role="tabpanel" aria-labelledby="tab-reference" aria-label="Plate II, Reference and tools">
-    <header class="plate-head">
-      <div class="ph-left"><span class="ph-title">Plate II</span><span class="ph-name">Reference and tools</span></div>
-      <span class="ph-range">Nº 04 – 08</span>
-    </header>
-    <p class="plate-note">For the occasional question.</p>
-    <a class="entry reveal" style="--i:0" href="https://va.northbrand.net">
-      <span class="num">04</span>
-      <span><h3>VA Health Care Quick Guide</h3><p>Priority groups, copays, urgent vs. emergency care, and the contacts that matter, in one page.</p><span class="url">va.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing reference · 2026 figures</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="entry reveal" style="--i:1" href="https://cfbsaga.northbrand.net">
-      <span class="num">05</span>
-      <span><h3>CFB Saga</h3><p>Jeff Sagarin's college football ratings for all 266 teams, with a matchup predictor.</p><span class="url">cfbsaga.northbrand.net</span><span class="status"><span class="dot"></span>Updated today · 12:00</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="entry reveal" style="--i:2" href="https://retirement.northbrand.net">
-      <span class="num">06</span>
-      <span><h3>Retirement Curator</h3><p>Retirement outcomes you can run yourself: simulations, 2026 tax-aware analysis, what-ifs.</p><span class="url">retirement.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing tool · self-serve</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="entry reveal" style="--i:3" href="https://stocks.northbrand.net">
-      <span class="num">07</span>
-      <span><h3>Stocks</h3><p>The watchlist in alphabetical order, with closing prices and the role each name plays.</p><span class="url">stocks.northbrand.net</span><span class="status standing"><span class="dot"></span>Watchlist · A to Z</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="entry reveal" style="--i:4" href="https://pdfcraft.northbrand.net">
-      <span class="num">08</span>
-      <span><h3>PDFCraft</h3><p>Ninety-plus PDF tools that run entirely in your browser. Nothing you open leaves your machine.</p><span class="url">pdfcraft.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing tool</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </section>
+  <!-- Meridian spine bridge from Today into The Index -->
+  <div class="spine-link" aria-hidden="true">
+    <svg viewBox="0 0 120 44">
+      <line class="draw-line" x1="60" y1="0" x2="60" y2="44" stroke-opacity="0.36" stroke-width="1"/>
+      <polygon points="60,17 65,22 60,27 55,22" stroke-opacity="0.62" stroke-width="1"/>
+    </svg>
+  </div>
 
-  <section class="plate reveal" id="private" data-plate="private" role="tabpanel" aria-labelledby="tab-private" aria-label="Plate III, Behind the login">
-    <header class="plate-head">
-      <div class="ph-left"><span class="ph-title">Plate III</span><span class="ph-name">Behind the login</span></div>
-      <span class="ph-range">Nº 09 – 10</span>
-    </header>
-    <p class="plate-note">Family pages. The addresses are public; the pages ask for a sign-in first.</p>
-    <a class="entry reveal" style="--i:0" href="https://school.northbrand.net">
-      <span class="num">09</span>
-      <span><h3>School Dashboard</h3><p>Grades, assignments, attendance, and the meal balance for the school year.</p><span class="url">school.northbrand.net</span><span class="status"><span class="dot"></span>Sign-in required · updated today · 05:20</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="entry reveal" style="--i:1" href="https://energy.northbrand.net">
-      <span class="num">10</span>
-      <span><h3>Home Energy</h3><p>Electricity, solar, and what it really costs to charge the Rivian.</p><span class="url">energy.northbrand.net</span><span class="status"><span class="dot"></span>Sign-in required · updated today · 05:30</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </section>
-</main>
+  <!-- THE INDEX: Every plate and every entry card carries its own matching vector layer -->
+  <main class="index wrap" id="index">
+    <div class="index-head">
+      <p class="eyebrow">The index</p>
+      <h2>Everything, in order</h2>
+      <span class="hint">Hover a row to illuminate its vector</span>
+    </div>
 
-<footer class="wrap">
-  <!-- Footer (21st Minimal Two-Column Footer, adapted; see the footer
-       CSS). The brand block: the wordmark and the colophon. The bar
-       below carries the lockup (pinned wording, unchanged) and the
-       socials. Brandon removed the Navigate column 2026-12-10 before
-       go-live: the top bar already carries those anchors. -->
-  <div class="foot-cols reveal">
+    <div class="pillnav" role="tablist" aria-label="Plates to show">
+      <span class="pill-glide" aria-hidden="true"></span>
+      <span class="pill-ind" aria-hidden="true"></span>
+      <button type="button" role="tab" id="tab-all" data-filter="all" aria-selected="true">All plates</button>
+      <button type="button" role="tab" id="tab-everyday" data-filter="everyday" aria-selected="false" tabindex="-1">Everyday</button>
+      <button type="button" role="tab" id="tab-reference" data-filter="reference" aria-selected="false" tabindex="-1">Reference and tools</button>
+      <button type="button" role="tab" id="tab-private" data-filter="private" aria-selected="false" tabindex="-1">Behind the login</button>
+    </div>
+
+    <!-- PLATE I: Everyday boards -->
+    <section class="plate vec-card" id="everyday" data-plate="everyday" role="tabpanel" aria-labelledby="tab-everyday" aria-label="Plate I, Everyday boards">
+      <span class="reticle-tick tl" aria-hidden="true"></span>
+      <span class="reticle-tick tr" aria-hidden="true"></span>
+      <span class="reticle-tick bl" aria-hidden="true"></span>
+      <span class="reticle-tick br" aria-hidden="true"></span>
+      <!-- Subtle architectural plate coordinate grid layer -->
+      <svg class="plate-grid-bg" viewBox="0 0 800 420" preserveAspectRatio="none" fill="none" stroke="rgba(201,162,39,0.08)" stroke-width="1" aria-hidden="true">
+        <line x1="58" y1="0" x2="58" y2="420"/>
+        <line x1="760" y1="0" x2="760" y2="420"/>
+        <line x1="0" y1="108" x2="800" y2="108" stroke-dasharray="2 10"/>
+      </svg>
+      <header class="plate-head">
+        <div class="ph-left"><span class="ph-title">Plate I</span><span class="ph-name">Everyday boards</span></div>
+        <span class="ph-range">Nº 01 – 03</span>
+      </header>
+      <p class="plate-note">Checked day to day.</p>
+
+      <a class="entry" href="https://weather.northbrand.net">
+        <!-- 01 Weather: isobar pressure curves + wind barb -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <path d="M8,62 Q42,26 78,44 T132,20"/>
+          <path d="M8,46 Q46,12 82,30 T132,8" stroke-opacity="0.6"/>
+          <path d="M18,74 Q54,42 90,58 T132,38" stroke-opacity="0.45"/>
+          <circle cx="78" cy="44" r="3" fill="currentColor" stroke="none"/>
+          <circle cx="78" cy="44" r="8" stroke-opacity="0.45"/>
+        </svg>
+        <span class="num">01</span>
+        <span><h3>Northbrand Weather</h3><p>Today, tonight, and the week ahead, without the noise.</p><span class="url">weather.northbrand.net</span><span class="status"><span class="dot"></span>Live conditions · updated through the day</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="https://weekend.northbrand.net">
+        <!-- 02 Weekend: Abilene street meridian grid + beacon pin -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <line x1="18" y1="22" x2="122" y2="22" stroke-opacity="0.38"/>
+          <line x1="18" y1="42" x2="122" y2="42" stroke-opacity="0.5"/>
+          <line x1="18" y1="62" x2="122" y2="62" stroke-opacity="0.38"/>
+          <line x1="42" y1="10" x2="42" y2="72" stroke-opacity="0.38"/>
+          <line x1="72" y1="10" x2="72" y2="72" stroke-opacity="0.55"/>
+          <line x1="102" y1="10" x2="102" y2="72" stroke-opacity="0.38"/>
+          <polygon points="72,28 82,42 72,56 62,42" stroke-width="1.2"/>
+          <circle cx="72" cy="42" r="2.8" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="num">02</span>
+        <span><h3>Abilene Weekend</h3><p>The week's events, shows, and pop-ups around Abilene.</p><span class="url">weekend.northbrand.net</span><span class="status"><span class="dot"></span>Updated Friday · 08:00</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="https://colorguard.northbrand.net">
+        <!-- 03 Colorguard: intersecting choreography flag arcs + staff -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <path d="M18,64 C40,12 96,12 122,56"/>
+          <path d="M26,20 C56,74 102,68 124,18" stroke-dasharray="3 5" stroke-opacity="0.65"/>
+          <line x1="34" y1="68" x2="108" y2="14" stroke-opacity="0.52"/>
+          <circle cx="71" cy="41" r="4" fill="currentColor" stroke="none"/>
+          <circle cx="71" cy="41" r="14" stroke-opacity="0.38"/>
+        </svg>
+        <span class="num">03</span>
+        <span><h3>Wylie Colorguard Digest</h3><p>Schedules, deadlines, and need-to-know for the Wylie Pure Gold colorguard.</p><span class="url">colorguard.northbrand.net</span><span class="status"><span class="dot"></span>Updated today · 05:00</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <div class="spine-link" aria-hidden="true">
+      <svg viewBox="0 0 120 44">
+        <line class="draw-line" x1="60" y1="0" x2="60" y2="44" stroke-opacity="0.34" stroke-width="1"/>
+        <circle cx="60" cy="22" r="2.5" stroke-opacity="0.65" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- PLATE II: Reference and tools -->
+    <section class="plate vec-card" id="reference" data-plate="reference" role="tabpanel" aria-labelledby="tab-reference" aria-label="Plate II, Reference and tools">
+      <span class="reticle-tick tl" aria-hidden="true"></span>
+      <span class="reticle-tick tr" aria-hidden="true"></span>
+      <span class="reticle-tick bl" aria-hidden="true"></span>
+      <span class="reticle-tick br" aria-hidden="true"></span>
+      <svg class="plate-grid-bg" viewBox="0 0 800 680" preserveAspectRatio="none" fill="none" stroke="rgba(201,162,39,0.08)" stroke-width="1" aria-hidden="true">
+        <line x1="58" y1="0" x2="58" y2="680"/>
+        <line x1="760" y1="0" x2="760" y2="680"/>
+        <line x1="0" y1="108" x2="800" y2="108" stroke-dasharray="2 10"/>
+      </svg>
+      <header class="plate-head">
+        <div class="ph-left"><span class="ph-title">Plate II</span><span class="ph-name">Reference and tools</span></div>
+        <span class="ph-range">Nº 04 – 08</span>
+      </header>
+      <p class="plate-note">For the occasional question.</p>
+
+      <a class="entry" href="https://va.northbrand.net">
+        <!-- 04 VA Health Care: medical reticle shield -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <polygon points="70,10 100,22 96,52 70,70 44,52 40,22" stroke-opacity="0.72"/>
+          <line x1="70" y1="26" x2="70" y2="52" stroke-width="1.35"/>
+          <line x1="57" y1="39" x2="83" y2="39" stroke-width="1.35"/>
+          <circle cx="70" cy="39" r="28" stroke-dasharray="2 6" stroke-opacity="0.32"/>
+        </svg>
+        <span class="num">04</span>
+        <span><h3>VA Health Care Quick Guide</h3><p>Priority groups, copays, urgent vs. emergency care, and the contacts that matter, in one page.</p><span class="url">va.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing reference · 2026 figures</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="https://cfbsaga.northbrand.net">
+        <!-- 05 CFB Saga: Sagarin rating curve over yard-line hashes -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <line x1="16" y1="64" x2="128" y2="64" stroke-opacity="0.45"/>
+          <line x1="28" y1="59" x2="28" y2="64" stroke-opacity="0.5"/>
+          <line x1="50" y1="59" x2="50" y2="64" stroke-opacity="0.5"/>
+          <line x1="72" y1="59" x2="72" y2="64" stroke-opacity="0.5"/>
+          <line x1="94" y1="59" x2="94" y2="64" stroke-opacity="0.5"/>
+          <line x1="116" y1="59" x2="116" y2="64" stroke-opacity="0.5"/>
+          <path d="M18,60 C46,56 72,38 96,24 C108,18 118,15 126,14" stroke-width="1.25"/>
+          <circle cx="50" cy="48" r="2.2" fill="currentColor" stroke="none"/>
+          <circle cx="96" cy="24" r="3" fill="currentColor" stroke="none"/>
+          <circle cx="96" cy="24" r="7" stroke-opacity="0.42"/>
+        </svg>
+        <span class="num">05</span>
+        <span><h3>CFB Saga</h3><p>Jeff Sagarin's college football ratings for all 266 teams, with a matchup predictor.</p><span class="url">cfbsaga.northbrand.net</span><span class="status"><span class="dot"></span>Updated today · 12:00</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="https://retirement.northbrand.net">
+        <!-- 06 Retirement Curator: Monte Carlo compounding fan chart -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <line x1="14" y1="68" x2="128" y2="68" stroke-opacity="0.35"/>
+          <path d="M16,60 C52,58 92,38 126,12" stroke-width="1.25"/>
+          <path d="M16,60 C54,58 94,44 126,26" stroke-opacity="0.72"/>
+          <path d="M16,60 C56,58 96,50 126,39" stroke-opacity="0.52" stroke-dasharray="3 4"/>
+          <path d="M16,60 C56,60 96,57 126,54" stroke-opacity="0.38"/>
+          <circle cx="16" cy="60" r="3" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="num">06</span>
+        <span><h3>Retirement Curator</h3><p>Retirement outcomes you can run yourself: simulations, 2026 tax-aware analysis, what-ifs.</p><span class="url">retirement.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing tool · self-serve</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="https://stocks.northbrand.net">
+        <!-- 07 Stocks: precision trendline + high/low ticks -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <line x1="16" y1="66" x2="126" y2="66" stroke-opacity="0.3"/>
+          <polyline points="18,52 38,46 56,56 76,34 96,38 118,18" stroke-width="1.25"/>
+          <line x1="38" y1="36" x2="38" y2="54" stroke-opacity="0.45"/>
+          <line x1="76" y1="24" x2="76" y2="48" stroke-opacity="0.45"/>
+          <line x1="118" y1="12" x2="118" y2="28" stroke-opacity="0.55"/>
+          <circle cx="118" cy="18" r="3" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="num">07</span>
+        <span><h3>Stocks</h3><p>The watchlist in alphabetical order, with closing prices and the role each name plays.</p><span class="url">stocks.northbrand.net</span><span class="status standing"><span class="dot"></span>Watchlist · A to Z</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="https://pdfcraft.northbrand.net">
+        <!-- 08 PDFCraft: stacked isometric document planes -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <polygon points="70,12 114,28 70,44 26,28"/>
+          <polyline points="26,40 70,56 114,40" stroke-opacity="0.65"/>
+          <polyline points="26,52 70,68 114,52" stroke-opacity="0.42"/>
+          <line x1="56" y1="24" x2="86" y2="24" stroke-opacity="0.45"/>
+        </svg>
+        <span class="num">08</span>
+        <span><h3>PDFCraft</h3><p>Ninety-plus PDF tools that run entirely in your browser. Nothing you open leaves your machine.</p><span class="url">pdfcraft.northbrand.net</span><span class="status standing"><span class="dot"></span>Standing tool</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <div class="spine-link" aria-hidden="true">
+      <svg viewBox="0 0 120 44">
+        <line class="draw-line" x1="60" y1="0" x2="60" y2="44" stroke-opacity="0.34" stroke-width="1"/>
+        <rect x="55" y="17" width="10" height="10" rx="2" stroke-opacity="0.65" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- PLATE III: Behind the login -->
+    <section class="plate vec-card" id="private" data-plate="private" role="tabpanel" aria-labelledby="tab-private" aria-label="Plate III, Behind the login">
+      <span class="reticle-tick tl" aria-hidden="true"></span>
+      <span class="reticle-tick tr" aria-hidden="true"></span>
+      <span class="reticle-tick bl" aria-hidden="true"></span>
+      <span class="reticle-tick br" aria-hidden="true"></span>
+      <svg class="plate-grid-bg" viewBox="0 0 800 320" preserveAspectRatio="none" fill="none" stroke="rgba(201,162,39,0.08)" stroke-width="1" aria-hidden="true">
+        <line x1="58" y1="0" x2="58" y2="320"/>
+        <line x1="760" y1="0" x2="760" y2="320"/>
+        <line x1="0" y1="108" x2="800" y2="108" stroke-dasharray="2 10"/>
+      </svg>
+      <header class="plate-head">
+        <div class="ph-left"><span class="ph-title">Plate III</span><span class="ph-name">Behind the login</span></div>
+        <span class="ph-range">Nº 09 – 10</span>
+      </header>
+      <p class="plate-note">Family pages. The addresses are public; the pages ask for a sign-in first.</p>
+
+      <a class="entry" href="https://school.northbrand.net">
+        <!-- 09 School Dashboard: crisp timetable matrix -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <rect x="28" y="14" width="84" height="52" rx="4" stroke-opacity="0.7"/>
+          <line x1="28" y1="30" x2="112" y2="30" stroke-opacity="0.5"/>
+          <line x1="28" y1="48" x2="112" y2="48" stroke-opacity="0.35"/>
+          <line x1="56" y1="30" x2="56" y2="66" stroke-opacity="0.35"/>
+          <line x1="84" y1="30" x2="84" y2="66" stroke-opacity="0.35"/>
+          <circle cx="42" cy="22" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="num">09</span>
+        <span><h3>School Dashboard</h3><p>Grades, assignments, attendance, and the meal balance for the school year.</p><span class="url">school.northbrand.net</span><span class="status"><span class="dot"></span>Sign-in required · updated today · 05:20</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="https://energy.northbrand.net">
+        <!-- 10 Home Energy: solar sine-wave meter + flow chevron -->
+        <svg class="entry-vec draw-svg" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+          <line x1="16" y1="42" x2="124" y2="42" stroke-dasharray="2 5" stroke-opacity="0.36"/>
+          <path d="M18,42 Q34,12 50,42 T82,42 T114,42" stroke-width="1.25"/>
+          <polyline points="112,34 122,42 112,50" stroke-width="1.2"/>
+          <circle cx="50" cy="42" r="2.5" fill="currentColor" stroke="none"/>
+          <circle cx="82" cy="42" r="2.5" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="num">10</span>
+        <span><h3>Home Energy</h3><p>Electricity, solar, and what it really costs to charge the Rivian.</p><span class="url">energy.northbrand.net</span><span class="status"><span class="dot"></span>Sign-in required · updated today · 05:30</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <!-- Closing meridian crosshair vector aligned directly beneath the spine -->
+    <div class="colophon-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1">
+        <line x1="32" y1="0" x2="32" y2="20" stroke-opacity="0.5"/>
+        <circle cx="32" cy="32" r="12" stroke-opacity="0.55"/>
+        <circle cx="32" cy="32" r="21" stroke-dasharray="2 5" stroke-opacity="0.38"/>
+        <line x1="12" y1="32" x2="22" y2="32" stroke-opacity="0.45"/>
+        <line x1="42" y1="32" x2="52" y2="32" stroke-opacity="0.45"/>
+        <circle cx="32" cy="32" r="2.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+
     <div class="foot-brand">
       <a class="foot-wordmark" href="#top">Northbrand <em>Collective</em></a>
       <p class="colophon">Abilene, Texas.</p>
     </div>
-  </div>
-  <div class="foot-bar reveal">
-  <p class="lockup">A Northbrand Collective project · <a href="https://northbrand.net">northbrand.net</a></p>
-  <div class="socials">
-    <a href="https://www.instagram.com/brondolfr.lo" aria-label="Brandon on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.7" fill="currentColor" stroke="none"/></svg></a>
-    <a href="https://www.threads.net/@brondolfr.lo" aria-label="Brandon on Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
-  </div>
-  </div>
-</footer>
+    <div class="foot-bar">
+      <p class="lockup">A Northbrand Collective project · <a href="https://northbrand.net">northbrand.net</a></p>
+      <div class="socials">
+        <a href="https://www.instagram.com/brondolfr.lo" aria-label="Brandon Parish on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.7" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.threads.net/@brondolfr.lo" aria-label="Brandon Parish on Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js" defer></script>
 <script>
-/* ============================================================
-   HUB BEHAVIOUR
-   1. Abilene clock        5. Liquid glass life
-   2. Reveal observer      6. Plate switcher (21st, adapted)
-   3. Progress fallback    7. Three.js hero scene
-   4. Iris pointer parallax
-   ============================================================ */
-document.documentElement.classList.add('js');
 (function () {
   'use strict';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1 · Clock: America/Chicago, 24-hour */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* ---------- 1 · Abilene 24-hour clock ---------- */
   var clockEl = document.getElementById('clock');
-  function tick() {
+  function updateClock() {
     try {
       clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
         hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Chicago'
       }).format(new Date());
     } catch (e) { clockEl.textContent = ''; }
   }
-  tick(); setInterval(tick, 20000);
+  updateClock();
+  setInterval(updateClock, 20000);
 
-  /* 2 · Reveals: IntersectionObserver adds .in with a per-row stagger.
-     Elements are visible by default if this script never runs. */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      /* Animation prototype 2026-12-23: once the Anime layer is live
-         it owns the reveals; this observer stands down. */
-      if (window.__nbAnimeReveals) return;
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* 3 · Progress hairline: JS fallback when CSS scroll-timeline is absent */
-  if (!CSS.supports('animation-timeline: scroll()')) {
-    var bar = document.querySelector('.progress');
-    var onScroll = function () {
-      /* Animation prototype 2026-12-23: once the Anime layer is live
-         it drives the progress hairline; this fallback stands down. */
-      if (window.__nbAnimeProgress) return;
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      bar.style.transform = 'scaleX(' + (max > 0 ? (h.scrollTop / max) : 0) + ')';
-    };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  }
-
-  /* 4 · Iris parallax: pointer position becomes --px / --py on the hero;
-     layers translate by different amounts (see CSS .par-a / .par-b). */
-  var hero = document.querySelector('.hero');
-  var fine = matchMedia('(pointer: fine)').matches;
-  if (hero && !reduced && fine) {
-    hero.addEventListener('pointermove', function (ev) {
-      var r = hero.getBoundingClientRect();
-      hero.style.setProperty('--px', ((ev.clientX - r.left) / r.width - 0.5).toFixed(3));
-      hero.style.setProperty('--py', ((ev.clientY - r.top) / r.height - 0.5).toFixed(3));
-    });
-  }
-
-  /* 5 · Liquid glass life: a light pool follows the pointer across every
-     glass surface (--mx / --my feed the specular gradient in the CSS).
-     Pointer-fine devices only. */
-  if (fine && !reduced) {
-    /* Glass Card adaptation: the today cells join the pointer-tracked
-       specular system the other glass surfaces already use */
-    document.querySelectorAll('.topbar, .flagship, .plate, .today-cell').forEach(function (el) {
-      el.addEventListener('pointermove', function (ev) {
-        if (window.__nbAnimeGlass) return; /* the Anime layer owns the specular pool */
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-        el.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-      });
-    });
-    /* Unslop fix (audit 19): the gallery button's magnetic lean is gone.
-       Hover changes color only, per DNA section 10. */
-  }
-
-  /* 6 · Plate switcher (21st Glide Pill Tabs, adapted from the React
-     source to vanilla): the gold indicator glides to the chosen tab, a
-     faint gold wash follows hover and focus, and choosing a plate
-     filters the index to that plate. The first placement is instant;
-     every change after it glides. Resizes and font loading re-place the
-     indicator without gliding, as in the source. Reduced motion is
-     covered twice over: the page-wide CSS caps every transition, and
-     the track scroll below drops its smooth behaviour. */
+  /* ---------- 2 · Plate Switcher (Glide Pill Tabs) ---------- */
   var pill = document.querySelector('.pillnav');
   if (pill) {
-    var pillTabs = Array.prototype.slice.call(pill.querySelectorAll('button[data-filter]'));
-    var pillInd = pill.querySelector('.pill-ind');
-    var pillGlide = pill.querySelector('.pill-glide');
-    var pillPlaced = false;
+    var tabs = Array.prototype.slice.call(pill.querySelectorAll('button[data-filter]'));
+    var ind = pill.querySelector('.pill-ind');
+    var glide = pill.querySelector('.pill-glide');
+    var placed = false;
 
-    var pillCurrent = function () {
-      return pillTabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || pillTabs[0];
-    };
-    /* Move a span behind a tab. animate=false snaps: first placement,
-       resizes, and the wash's first appearance (sliding in from wherever
-       it last sat would read as a glitch, per the source). */
-    var pillPlace = function (span, tab, animate) {
+    function currentTab() {
+      return tabs.find(function (t) { return t.getAttribute('aria-selected') === 'true'; }) || tabs[0];
+    }
+    function placeSpan(span, tab, animate) {
       if (!animate) span.style.transition = 'none';
       span.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
       span.style.width = tab.offsetWidth + 'px';
       span.classList.add('on');
       if (!animate) { void span.offsetWidth; span.style.transition = ''; }
-    };
-    var pillPlaceInd = function (animate) { pillPlace(pillInd, pillCurrent(), animate); };
-
-    /* The filter itself: every plate shows under All; otherwise only the
-       plate whose data-plate matches the chosen tab stays visible. */
-    var pillFilter = function (key) {
+    }
+    function applyFilter(key) {
       document.querySelectorAll('.plate[data-plate]').forEach(function (plate) {
         plate.hidden = key !== 'all' && plate.getAttribute('data-plate') !== key;
       });
-    };
-    var pillSelect = function (tab, focusIt) {
-      pillTabs.forEach(function (t) {
+      /* Also hide spine connectors between hidden plates when filtered */
+      var links = document.querySelectorAll('main .spine-link');
+      links.forEach(function (lnk) { lnk.style.display = key === 'all' ? '' : 'none'; });
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+    function selectTab(tab, focusIt) {
+      tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
       });
-      pillPlaceInd(pillPlaced);
-      pillPlaced = true;
-      pillFilter(tab.getAttribute('data-filter'));
-      /* Keep the chosen tab in view inside the track on narrow screens:
-         horizontal only, so the page itself never jumps (source behaviour). */
-      var left = tab.offsetLeft - 24, right = tab.offsetLeft + tab.offsetWidth + 24;
+      placeSpan(ind, tab, placed);
+      placed = true;
+      applyFilter(tab.getAttribute('data-filter'));
+      var left = tab.offsetLeft - 24;
+      var right = tab.offsetLeft + tab.offsetWidth + 24;
       if (left < pill.scrollLeft) pill.scrollTo({ left: left, behavior: reduced ? 'auto' : 'smooth' });
       else if (right > pill.scrollLeft + pill.clientWidth) pill.scrollTo({ left: right - pill.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
       if (focusIt) tab.focus();
-    };
+    }
 
-    pillTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () { pillSelect(tab, false); });
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { selectTab(tab, false); });
     });
-    /* Tablist keys: arrows move and choose, Home and End jump to the ends */
     pill.addEventListener('keydown', function (ev) {
-      var i = pillTabs.indexOf(document.activeElement);
+      var i = tabs.indexOf(document.activeElement);
       if (i < 0) return;
       var next = null;
-      if (ev.key === 'ArrowRight') next = pillTabs[(i + 1) % pillTabs.length];
-      else if (ev.key === 'ArrowLeft') next = pillTabs[(i - 1 + pillTabs.length) % pillTabs.length];
-      else if (ev.key === 'Home') next = pillTabs[0];
-      else if (ev.key === 'End') next = pillTabs[pillTabs.length - 1];
-      if (next) { ev.preventDefault(); pillSelect(next, true); }
+      if (ev.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (ev.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (ev.key === 'Home') next = tabs[0];
+      else if (ev.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { ev.preventDefault(); selectTab(next, true); }
     });
-    /* The wash follows the pointer and the focus, and leaves with both */
-    var pillGlideShown = false;
-    var pillShowGlide = function (tab) { pillPlace(pillGlide, tab, pillGlideShown); pillGlideShown = true; };
-    var pillHideGlide = function () { pillGlideShown = false; pillGlide.classList.remove('on'); };
+
+    var glideShown = false;
     pill.addEventListener('pointerover', function (ev) {
       var tab = ev.target.closest ? ev.target.closest('button[data-filter]') : null;
-      if (tab && pill.contains(tab)) pillShowGlide(tab);
+      if (tab && pill.contains(tab)) { placeSpan(glide, tab, glideShown); glideShown = true; }
     });
-    pill.addEventListener('pointerleave', pillHideGlide);
+    pill.addEventListener('pointerleave', function () { glideShown = false; glide.classList.remove('on'); });
     pill.addEventListener('focusin', function (ev) {
       var tab = ev.target.closest ? ev.target.closest('button[data-filter]') : null;
-      if (tab) pillShowGlide(tab);
+      if (tab) { placeSpan(glide, tab, glideShown); glideShown = true; }
     });
     pill.addEventListener('focusout', function (ev) {
-      if (!pill.contains(ev.relatedTarget) && !pill.matches(':hover')) pillHideGlide();
+      if (!pill.contains(ev.relatedTarget) && !pill.matches(':hover')) { glideShown = false; glide.classList.remove('on'); }
     });
-    /* Fonts loading or the track resizing move the tabs; the indicator
-       follows without gliding (the source uses a ResizeObserver; the
-       window listener is the belt-and-braces fallback). */
     if ('ResizeObserver' in window) {
-      var pillLastW = pill.getBoundingClientRect().width;
-      new ResizeObserver(function () {
-        var w = pill.getBoundingClientRect().width;
-        if (Math.abs(w - pillLastW) < 0.5) return;
-        pillLastW = w; pillPlaceInd(false);
-      }).observe(pill);
+      new ResizeObserver(function () { placeSpan(ind, currentTab(), false); }).observe(pill);
     }
-    addEventListener('resize', function () { pillPlaceInd(false); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pillPlaceInd(false); });
-    pillPlaceInd(false);
-    pillPlaced = true;
+    window.addEventListener('resize', function () { placeSpan(ind, currentTab(), false); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { placeSpan(ind, currentTab(), false); });
+    }
+    placeSpan(ind, currentTab(), false);
+    placed = true;
   }
 
-  /* 7 · Three.js hero scene ----------------------------------------------
-     The Royal Street photograph re-rendered through a lens shader:
-     slow cinematic push-in, gentle drift, barrel distortion, chromatic
-     aberration at the edges, gold lift in the highlights, vignette.
-     Two depths of gold dust drift in front. Budgets from the design
-     research: DPR capped at 2, ~3 draw calls, pauses offscreen and when
-     the tab hides, and the poster <img> stays if anything fails. */
-  if (reduced) return;
-  var s = document.createElement('script');
-  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
-  s.onload = initScene;
-  s.onerror = function () { /* poster stays */ };
-  document.head.appendChild(s);
+  /* ---------- 3 · Shared state ---------- */
+  var state = {
+    apertureOpen: 1.0,  /* Starts FULL OPEN f/1.7, smoothly closes as user scrolls past hero */
+    scrollProgress: 0,
+    heroProgress: 0,    /* 0 = top of hero, 1 = bottom of hero */
+    pointerX: 0,
+    pointerY: 0
+  };
+  var fStopLabels = ['f/16', 'f/11', 'f/8', 'f/5.6', 'f/4', 'f/2.8', 'f/2', 'f/1.7'];
+  var hudFstop = document.getElementById('hud-fstop');
 
-  function initScene() {
+  function updateFstopReadout() {
+    if (!hudFstop) return;
+    var idx = Math.round(Math.max(0, Math.min(1, state.apertureOpen)) * (fStopLabels.length - 1));
+    hudFstop.textContent = fStopLabels[idx];
+  }
+
+  /* ---------- 4 · Boot ---------- */
+  function boot() {
+    var hasThree = typeof window.THREE !== 'undefined';
+    var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+    if (!hasGsap) {
+      document.documentElement.classList.remove('nb-boot');
+      if (window.__nbBootTimer) clearTimeout(window.__nbBootTimer);
+      return;
+    }
+    if (window.__nbBootExpired) return;
+    window.__nbGsapLive = true;
+    if (window.__nbBootTimer) clearTimeout(window.__nbBootTimer);
+    window.gsap.registerPlugin(window.ScrollTrigger);
+
+    var threeApi = hasThree ? initThreeScene() : null;
+    initGsapMotion(threeApi);
+  }
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
+
+  /* ==================================================================
+     THREE.JS SCENE:
+     - Hero ONLY: Leica Q3 Summilux 28mm f/1.7 ASPH. 9-blade 3D iris,
+       luminous Royal Street GLSL photo shader, engraved rings & crop corners
+     - Below Hero: Clean, calm Ink ground with ONE subtle vertical meridian
+       axis and soft silver-halide gold dust (zero busy ring soup behind cards)
+     ================================================================== */
+  function initThreeScene() {
+    var container = document.getElementById('stage3d');
+    var renderer;
     try {
-      var media = document.querySelector('.hero-media');
-      var img = document.getElementById('hero-poster');
-      var renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); /* CHANGE-ME: DPR cap */
-      var scene = new THREE.Scene();
-      var cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      var canvas = renderer.domElement;
-      canvas.setAttribute('aria-hidden', 'true');
-      media.appendChild(canvas);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (e) {
+      return null;
+    }
 
-      var tex = new THREE.TextureLoader().load('aperture-hero.jpg', function () {
-        canvas.classList.add('on');
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x101218, 1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.domElement.setAttribute('aria-hidden', 'true');
+    container.appendChild(renderer.domElement);
+
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x101218, 0.022);
+
+    var camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0, 0, 12.6);
+
+    scene.add(new THREE.HemisphereLight(0xede9dc, 0x101218, 0.58));
+    var keyLight = new THREE.DirectionalLight(0xfff4d6, 1.35);
+    keyLight.position.set(6, 7, 10);
+    scene.add(keyLight);
+    var rimLight = new THREE.DirectionalLight(0xc9a227, 1.15);
+    rimLight.position.set(-8, -3, 5);
+    scene.add(rimLight);
+
+    var GOLD = 0xc9a227;
+    var GOLD_BRIGHT = 0xe8b33c;
+    var GOLD_DEEP = 0x9a7208;
+    var INK_BLADE = 0x161922;
+
+    var heroFadeMats = [];
+    function trackHeroMat(mat, baseOpacity) {
+      mat.userData.baseOpacity = baseOpacity;
+      heroFadeMats.push(mat);
+      return mat;
+    }
+
+    function makeBokehTexture() {
+      var c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      var ctx = c.getContext('2d');
+      var g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(232,179,60,1)');
+      g.addColorStop(0.35, 'rgba(201,162,39,0.5)');
+      g.addColorStop(1, 'rgba(201,162,39,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      var tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function makeScaleRingTexture() {
+      var size = 1024;
+      var c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      var ctx = c.getContext('2d');
+      var cx = size / 2, cy = size / 2;
+      ctx.clearRect(0, 0, size, size);
+
+      for (var i = 0; i < 180; i++) {
+        var a = (i / 180) * Math.PI * 2;
+        var isMajor = i % 15 === 0;
+        var isMid = i % 5 === 0;
+        ctx.strokeStyle = isMajor ? 'rgba(232,179,60,0.88)' : 'rgba(201,162,39,0.48)';
+        ctx.lineWidth = isMajor ? 1.8 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * (isMajor ? 452 : (isMid ? 466 : 476)), cy + Math.sin(a) * (isMajor ? 452 : (isMid ? 466 : 476)));
+        ctx.lineTo(cx + Math.cos(a) * 486, cy + Math.sin(a) * 486);
+        ctx.stroke();
+      }
+      [486, 444, 398].forEach(function (r, idx) {
+        ctx.strokeStyle = idx === 1 ? 'rgba(201,162,39,0.4)' : 'rgba(201,162,39,0.22)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
       });
+
+      var labels = ['SUMMILUX 1:1.7/28 ASPH.', 'f/1.7', 'f/2', 'f/2.8', 'f/4', 'f/5.6', 'f/8', 'f/11', 'f/16', 'Ø49MM', '11 EL / 9 GRP', 'MACRO 0.17M'];
+      ctx.font = '500 20px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      labels.forEach(function (txt, idx) {
+        var ang = (idx / labels.length) * Math.PI * 2 - Math.PI / 2;
+        ctx.save();
+        ctx.translate(cx + Math.cos(ang) * 422, cy + Math.sin(ang) * 422);
+        ctx.rotate(ang + Math.PI / 2);
+        ctx.fillStyle = idx === 0 || txt.indexOf('f/') === 0 ? 'rgba(232,179,60,0.9)' : 'rgba(236,233,223,0.72)';
+        ctx.fillText(txt, 0, 0);
+        ctx.restore();
+      });
+
+      var tex = new THREE.CanvasTexture(c);
       tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
 
-      var uniforms = {
-        tPhoto: { value: tex },
-        uTime: { value: 0 },
-        uRes: { value: new THREE.Vector2(1, 1) },
-        uImgRes: { value: new THREE.Vector2(1200, 900) },
-        uScroll: { value: 0 }
-      };
-      var photo = new THREE.Mesh(
-        new THREE.PlaneGeometry(2, 2),
-        new THREE.ShaderMaterial({
-          uniforms: uniforms,
-          vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-          fragmentShader: [
-            'precision highp float;',
-            'varying vec2 vUv;',
-            'uniform sampler2D tPhoto; uniform float uTime; uniform vec2 uRes; uniform vec2 uImgRes; uniform float uScroll;',
-            'vec2 cover(vec2 uv){ float rs = uRes.x/uRes.y; float ri = uImgRes.x/uImgRes.y;',
-            '  vec2 sub = rs < ri ? vec2(rs/ri, 1.0) : vec2(1.0, ri/rs);',  /* centered sub-rect with the screen aspect */
-            '  return (uv - 0.5) * sub + 0.5; }',
-            'void main(){',
-            '  vec2 uv = vUv - 0.5;',
-            '  float zoom = 1.14 + sin(uTime*0.05)*0.02 + uScroll*0.10;',   /* slow push-in, scroll dolly */
-            '  uv /= zoom;',
-            '  uv += vec2(sin(uTime*0.07)*0.006, cos(uTime*0.055)*0.004);', /* cinematic drift */
-            '  float r2 = dot(uv, uv);',
-            '  uv *= 1.0 + r2 * 0.14;',                                       /* barrel distortion */
-            '  vec2 cuv = cover(uv + 0.5);',
-            '  float ca = 0.0021 * r2 * 4.0;',                                /* chromatic aberration */
-            '  vec3 col;',
-            '  col.r = texture2D(tPhoto, cuv + vec2(ca, 0.0)).r;',
-            '  col.g = texture2D(tPhoto, cuv).g;',
-            '  col.b = texture2D(tPhoto, cuv - vec2(ca, 0.0)).b;',
-            '  float lum = dot(col, vec3(0.299, 0.587, 0.114));',
-            '  col += vec3(0.79, 0.64, 0.15) * pow(lum, 3.0) * 0.22;',        /* gold lift in highlights */
-            '  col *= 1.0 - r2 * 0.34;',                                      /* vignette */
-            '  gl_FragColor = vec4(col, 1.0); }'
-          ].join('\n')
-        })
-      );
-      scene.add(photo);
+    function makeCircleLoop(radius, segments, mat) {
+      var pts = [];
+      for (var i = 0; i < segments; i++) {
+        var a = (i / segments) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0));
+      }
+      return new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    }
 
-      /* Gold dust: two point clouds, fine dust + near-lens bokeh */
-      function makeDust(count, size, opacity, spread) {
-        var pos = new Float32Array(count * 3);
-        for (var i = 0; i < count * 3; i += 3) {
-          pos[i] = (Math.random() * 2 - 1) * spread;
-          pos[i + 1] = (Math.random() * 2 - 1) * spread * 0.62;
-          pos[i + 2] = 0;
+    function makeDashedArcSegments(radius, count, spanRatio, mat) {
+      var verts = [];
+      for (var i = 0; i < count; i++) {
+        var a0 = (i / count) * Math.PI * 2;
+        var a1 = a0 + ((Math.PI * 2) / count) * spanRatio;
+        for (var s = 0; s < 3; s++) {
+          var t0 = THREE.MathUtils.lerp(a0, a1, s / 3);
+          var t1 = THREE.MathUtils.lerp(a0, a1, (s + 1) / 3);
+          verts.push(Math.cos(t0) * radius, Math.sin(t0) * radius, 0);
+          verts.push(Math.cos(t1) * radius, Math.sin(t1) * radius, 0);
         }
-        var geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        var mat = new THREE.PointsMaterial({
-          color: 0xc9a227, size: size, transparent: true, opacity: opacity,
-          depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+      return new THREE.LineSegments(geo, mat);
+    }
+
+    /* -------- Hero Photo Shader Plane -------- */
+    var photoUniforms = {
+      tPhoto: { value: null },
+      uTime: { value: 0 },
+      uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+      uImgRes: { value: new THREE.Vector2(1200, 900) },
+      uOpacity: { value: 0.96 },
+      uAperture: { value: 1.0 },
+      uScroll: { value: 0 }
+    };
+    var photoMat = new THREE.ShaderMaterial({
+      uniforms: photoUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'precision highp float;',
+        'varying vec2 vUv;',
+        'uniform sampler2D tPhoto; uniform float uTime; uniform vec2 uRes; uniform vec2 uImgRes; uniform float uOpacity; uniform float uAperture; uniform float uScroll;',
+        'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
+        'vec2 coverUv(vec2 uv){ float rs = uRes.x / max(uRes.y, 1.0); float ri = uImgRes.x / max(uImgRes.y, 1.0); vec2 sub = rs < ri ? vec2(rs / ri, 1.0) : vec2(1.0, ri / rs); return (uv - 0.5) * sub + 0.5; }',
+        'void main(){',
+        '  vec2 uv = vUv - 0.5;',
+        '  float zoom = 1.04 + sin(uTime * 0.08) * 0.012 + uScroll * 0.14;',
+        '  uv /= zoom;',
+        '  uv += vec2(sin(uTime * 0.07) * 0.004, cos(uTime * 0.055) * 0.0025);',
+        '  float r2 = dot(uv, uv);',
+        '  uv *= 1.0 + r2 * 0.09;',
+        '  vec2 cuv = coverUv(uv + 0.5);',
+        '  float ca = 0.0014 * r2 * 4.0;',
+        '  vec3 col;',
+        '  col.r = texture2D(tPhoto, cuv + vec2(ca, 0.0)).r;',
+        '  col.g = texture2D(tPhoto, cuv).g;',
+        '  col.b = texture2D(tPhoto, cuv - vec2(ca, 0.0)).b;',
+        '  float lum = dot(col, vec3(0.299, 0.587, 0.114));',
+        '  col = mix(vec3(0.068, 0.076, 0.098), vec3(0.95, 0.93, 0.88), lum);',
+        '  col += vec3(0.79, 0.64, 0.15) * pow(lum, 2.7) * 0.14;',
+        '  col += (hash(vUv * uRes + fract(uTime) * 17.0) - 0.5) * 0.022;',
+        '  float vig = 1.0 - smoothstep(0.22 + uAperture * 0.36, 0.78 + uAperture * 0.28, length(vUv - 0.5));',
+        '  col *= mix(0.36, 0.96, vig);',
+        '  col *= mix(0.55, 1.0, uAperture);',
+        '  gl_FragColor = vec4(col, uOpacity * smoothstep(1.05, 0.04, r2 * 0.92));',
+        '}'
+      ].join('\n')
+    });
+
+    var photoMesh = new THREE.Mesh(new THREE.PlaneGeometry(36, 24), photoMat);
+    photoMesh.position.set(0, 0, -6.5);
+    scene.add(photoMesh);
+
+    function sizePhotoPlane() {
+      var dist = camera.position.z - photoMesh.position.z;
+      var h = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * dist;
+      var w = h * camera.aspect;
+      photoMesh.scale.set((w * 1.12) / 36, (h * 1.12) / 24, 1);
+    }
+    sizePhotoPlane();
+
+    new THREE.TextureLoader().load('aperture-hero.jpg', function (tex) {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      photoUniforms.tPhoto.value = tex;
+      if (tex.image && tex.image.width) photoUniforms.uImgRes.value.set(tex.image.width, tex.image.height);
+      renderer.domElement.classList.add('ready');
+    }, undefined, function () { renderer.domElement.classList.add('ready'); });
+
+    /* -------- Hero-Scoped Leica Q3 Summilux 28mm f/1.7 9-Blade Rig -------- */
+    var heroRig = new THREE.Group();
+    scene.add(heroRig);
+
+    var bladeShape = new THREE.Shape();
+    bladeShape.moveTo(0, 0);
+    bladeShape.quadraticCurveTo(2.1, 0.65, 4.9, -0.35);
+    bladeShape.quadraticCurveTo(5.85, -1.6, 4.65, -3.15);
+    bladeShape.quadraticCurveTo(2.25, -2.55, -0.28, -0.95);
+    bladeShape.closePath();
+
+    var bladeGeo = new THREE.ExtrudeGeometry(bladeShape, {
+      depth: 0.085, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.022, bevelThickness: 0.022
+    });
+    bladeGeo.translate(0, 0, -0.042);
+    var bladeEdgesGeo = new THREE.EdgesGeometry(bladeGeo, 14);
+
+    var bladeMat = trackHeroMat(new THREE.MeshStandardMaterial({
+      color: INK_BLADE, metalness: 0.78, roughness: 0.32, transparent: true, opacity: 0.88
+    }), 0.88);
+    var bladeEdgeMat = trackHeroMat(new THREE.LineBasicMaterial({
+      color: GOLD_BRIGHT, transparent: true, opacity: 0.72
+    }), 0.72);
+    var pinMat = trackHeroMat(new THREE.LineBasicMaterial({
+      color: GOLD_BRIGHT, transparent: true, opacity: 0.76
+    }), 0.76);
+
+    var irisGroup = new THREE.Group();
+    irisGroup.position.set(0, 0, -0.65);
+    heroRig.add(irisGroup);
+
+    var bladePivots = [];
+    var pivotRadius = 4.95;
+    for (var b = 0; b < 9; b++) {
+      var holder = new THREE.Group();
+      holder.rotation.z = (b / 9) * Math.PI * 2;
+      var pivot = new THREE.Group();
+      pivot.position.set(pivotRadius, 0, b * 0.011);
+      pivot.add(new THREE.Mesh(bladeGeo, bladeMat), new THREE.LineSegments(bladeEdgesGeo, bladeEdgeMat));
+      var pinRing = makeCircleLoop(0.13, 18, pinMat);
+      pinRing.position.set(pivotRadius, 0, 0.14);
+      holder.add(pivot, pinRing);
+      irisGroup.add(holder);
+      bladePivots.push(pivot);
+    }
+
+    function applyApertureBlades(openVal) {
+      var rot = THREE.MathUtils.lerp(Math.PI * 0.90, Math.PI * 0.28, openVal);
+      for (var i = 0; i < bladePivots.length; i++) bladePivots[i].rotation.z = rot;
+      photoUniforms.uAperture.value = openVal;
+    }
+    applyApertureBlades(1.0);
+
+    var barrelOuter = new THREE.Group();
+    barrelOuter.position.set(0, 0, -0.15);
+    heroRig.add(barrelOuter);
+
+    var ringSoft = trackHeroMat(new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.34 }), 0.34);
+    var ringCrisp = trackHeroMat(new THREE.LineBasicMaterial({ color: GOLD_BRIGHT, transparent: true, opacity: 0.56 }), 0.56);
+    var ringDeep = trackHeroMat(new THREE.LineBasicMaterial({ color: GOLD_DEEP, transparent: true, opacity: 0.38 }), 0.38);
+
+    barrelOuter.add(makeCircleLoop(5.22, 160, ringSoft));
+    barrelOuter.add(makeCircleLoop(4.92, 160, ringCrisp));
+    barrelOuter.add(makeCircleLoop(4.56, 160, ringDeep));
+    barrelOuter.add(makeDashedArcSegments(5.58, 72, 0.36, ringCrisp));
+
+    var tickVerts = [];
+    for (var ti = 0; ti < 144; ti++) {
+      var ta = (ti / 144) * Math.PI * 2;
+      var r0 = ti % 12 === 0 ? 4.56 : (ti % 6 === 0 ? 4.72 : 4.82);
+      tickVerts.push(Math.cos(ta) * r0, Math.sin(ta) * r0, 0, Math.cos(ta) * 4.92, Math.sin(ta) * 4.92, 0);
+    }
+    var tickGeo = new THREE.BufferGeometry();
+    tickGeo.setAttribute('position', new THREE.Float32BufferAttribute(tickVerts, 3));
+    barrelOuter.add(new THREE.LineSegments(tickGeo, ringCrisp));
+
+    var scaleDiscMat = trackHeroMat(new THREE.MeshBasicMaterial({
+      map: makeScaleRingTexture(), transparent: true, opacity: 0.62, depthWrite: false, blending: THREE.AdditiveBlending
+    }), 0.62);
+    var scaleDisc = new THREE.Mesh(new THREE.PlaneGeometry(12.2, 12.2), scaleDiscMat);
+    scaleDisc.position.set(0, 0, -0.02);
+    barrelOuter.add(scaleDisc);
+
+    /* Q3 Digital Crop Bright-Line Frame Corners (28 / 35 / 50mm) */
+    var framelines = new THREE.Group();
+    framelines.position.set(0, 0, 1.35);
+    var flMat = trackHeroMat(new THREE.LineBasicMaterial({ color: GOLD_BRIGHT, transparent: true, opacity: 0.48 }), 0.48);
+    var flSub = trackHeroMat(new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.24 }), 0.24);
+    function addCrop(w, h, len, mat, z) {
+      var v = [
+        -w, h, z, -w + len, h, z, -w, h, z, -w, h - len, z,
+         w, h, z,  w - len, h, z,  w, h, z,  w, h - len, z,
+        -w,-h, z, -w + len,-h, z, -w,-h, z, -w,-h + len, z,
+         w,-h, z,  w - len,-h, z,  w,-h, z,  w,-h + len, z
+      ];
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+      framelines.add(new THREE.LineSegments(g, mat));
+    }
+    addCrop(5.85, 3.45, 0.72, flMat, 0.0);
+    addCrop(4.68, 2.76, 0.48, flSub, -0.2);
+    addCrop(3.28, 1.94, 0.32, flSub, -0.4);
+    heroRig.add(framelines);
+
+    /* -------- Below Hero: Calm Architectural Meridian Dust (NO noisy overlapping rings) -------- */
+    var bokehTex = makeBokehTexture();
+    function makeDust(count, size, opacity) {
+      var pos = new Float32Array(count * 3);
+      for (var i = 0; i < count; i++) {
+        pos[i * 3]     = (Math.random() - 0.5) * 32;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 14 - 2.0;
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      var mat = new THREE.PointsMaterial({
+        map: bokehTex, color: GOLD_BRIGHT, size: size, transparent: true, opacity: opacity,
+        depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+      });
+      var pts = new THREE.Points(geo, mat);
+      scene.add(pts);
+      return pts;
+    }
+    var dustFine = makeDust(180, 0.13, 0.34);
+    var dustBokeh = makeDust(26, 0.36, 0.16);
+
+    window.addEventListener('resize', function () {
+      var w = window.innerWidth, h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      photoUniforms.uRes.value.set(w, h);
+      sizePhotoPlane();
+    });
+
+    var elapsed = 0;
+    var lastTime = performance.now();
+    var smoothPX = 0, smoothPY = 0;
+    var smoothAperture = 1.0;
+    var isVisible = !document.hidden;
+    document.addEventListener('visibilitychange', function () {
+      isVisible = !document.hidden;
+      lastTime = performance.now();
+    });
+
+    function renderFrame(now) {
+      var dt = Math.min(0.05, (now - lastTime) * 0.001);
+      lastTime = now;
+      if (isVisible) elapsed += dt;
+
+      smoothPX += (state.pointerX - smoothPX) * 0.055;
+      smoothPY += (state.pointerY - smoothPY) * 0.055;
+
+      /* Iris smoothly closes f/1.7 -> f/16 over hero scroll and cleanly fades AWAY before Today in Abilene */
+      var hp = state.heroProgress;
+      var targetOpen = 1.0 - Math.min(1, Math.max(0, hp / 0.85));
+      smoothAperture += (targetOpen - smoothAperture) * 0.12;
+      state.apertureOpen = smoothAperture;
+      applyApertureBlades(smoothAperture);
+
+      /* Clean fade out between heroProgress 0.45 -> 1.05 so zero stray rings bleed below the hero */
+      var rigAlpha = Math.max(0, Math.min(1, 1 - (hp - 0.45) / 0.60));
+      heroRig.visible = rigAlpha > 0.01;
+      if (heroRig.visible) {
+        for (var m = 0; m < heroFadeMats.length; m++) {
+          heroFadeMats[m].opacity = heroFadeMats[m].userData.baseOpacity * rigAlpha;
+        }
+        heroRig.position.y = -hp * 1.4;
+        heroRig.rotation.x = smoothPY * 0.07;
+        heroRig.rotation.y = smoothPX * 0.09;
+        barrelOuter.rotation.z = elapsed * 0.032 + hp * 0.55;
+        scaleDisc.rotation.z = -elapsed * 0.02 - hp * 0.42;
+        framelines.position.x = -smoothPX * 0.32;
+        framelines.position.y = smoothPY * 0.22;
+      }
+
+      photoMesh.visible = rigAlpha > 0.01;
+      photoUniforms.uTime.value = elapsed;
+      photoUniforms.uScroll.value = Math.min(1, hp);
+      photoUniforms.uOpacity.value = rigAlpha * 0.96;
+
+      /* Gentle dust drift remains serene behind the clean dark index */
+      dustFine.rotation.y = elapsed * 0.012;
+      dustFine.position.y = (state.scrollProgress - 0.5) * 2.2;
+      dustBokeh.rotation.y = -elapsed * 0.008;
+
+      if (isVisible) renderer.render(scene, camera);
+      requestAnimationFrame(renderFrame);
+    }
+    requestAnimationFrame(renderFrame);
+
+    return { applyApertureBlades: applyApertureBlades };
+  }
+
+  /* ==================================================================
+     GSAP + SCROLLTRIGGER CHOREOGRAPHY
+     - Hero entrance timeline
+     - Direct hero scroll progress feeding Q3 iris closure & fade
+     - Stroke-dashoffset line-drawing for every card & spine vector SVG
+     - Gentle 3D parallax inside card vector layers
+     ================================================================== */
+  function initGsapMotion(threeApi) {
+    var gsap = window.gsap;
+    var ScrollTrigger = window.ScrollTrigger;
+
+    if (reduced) {
+      document.documentElement.classList.remove('nb-boot');
+      updateFstopReadout();
+      return;
+    }
+
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.to('.topbar', { opacity: 1, duration: 0.42 }, 0.06)
+      .to('.ticker', { opacity: 1, duration: 0.45 }, 0.12)
+      .to('.hero .eyebrow', { opacity: 1, duration: 0.48 }, 0.20)
+      .to('.hero h1 .line-inner', { y: '0%', duration: 0.82, stagger: 0.10 }, 0.26)
+      .to('.hero-rule', { opacity: 0.88, duration: 0.24 }, 0.58)
+      .from('.hero-rule line', { attr: { x2: 42 }, duration: 0.60, ease: 'power2.inOut' }, 0.58)
+      .to('.optical-meta', { opacity: 1, duration: 0.46 }, 0.68)
+      .fromTo('.flagship', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.68 }, 0.76)
+      .to('.frame-note', { opacity: 1, duration: 0.46 }, 1.02);
+
+    var progressBar = document.querySelector('.progress');
+    var heroEl = document.querySelector('.hero');
+    var heroInEl = document.querySelector('.hero-in');
+    function syncScroll() {
+      var doc = document.documentElement;
+      var sy = window.scrollY || doc.scrollTop || 0;
+      var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      state.scrollProgress = Math.max(0, Math.min(1, sy / maxScroll));
+      if (heroEl) {
+        var hH = Math.max(1, heroEl.offsetHeight);
+        state.heroProgress = Math.max(0, Math.min(1.2, sy / hH));
+        state.apertureOpen = 1.0 - Math.min(1, Math.max(0, state.heroProgress / 0.85));
+        if (threeApi) threeApi.applyApertureBlades(state.apertureOpen);
+        if (heroInEl) {
+          var hp = Math.min(1, state.heroProgress);
+          heroInEl.style.transform = hp > 0.002 ? 'translateY(' + (-hp * 26).toFixed(1) + 'px)' : '';
+          heroInEl.style.opacity = (1 - hp * 0.55).toFixed(3);
+        }
+      }
+      if (progressBar) progressBar.style.transform = 'scaleX(' + state.scrollProgress.toFixed(4) + ')';
+      updateFstopReadout();
+    }
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    window.addEventListener('resize', function () { ScrollTrigger.refresh(); syncScroll(); });
+    syncScroll();
+
+    /* Prepare & draw solid SVG vector strokes smoothly; gently fade dashed arcs */
+    function prepDrawable(svgEl) {
+      var solid = [];
+      var dashed = [];
+      svgEl.querySelectorAll('path, polyline, polygon, line, circle, rect').forEach(function (el) {
+        if (el.hasAttribute('stroke-dasharray')) {
+          el.style.opacity = '0';
+          dashed.push(el);
+          return;
+        }
+        try {
+          if (typeof el.getTotalLength === 'function') {
+            var len = el.getTotalLength();
+            if (len > 2 && el.getAttribute('stroke') !== 'none') {
+              el.style.strokeDasharray = len;
+              el.style.strokeDashoffset = len;
+              solid.push(el);
+            }
+          }
+        } catch (e) {}
+      });
+      return { solid: solid, dashed: dashed };
+    }
+
+    function animateVectorReveal(svg, trigger, delayBase) {
+      var grp = prepDrawable(svg);
+      if (grp.solid.length) {
+        gsap.to(grp.solid, {
+          strokeDashoffset: 0,
+          duration: 0.85,
+          delay: delayBase,
+          ease: 'power2.out',
+          stagger: 0.04,
+          scrollTrigger: { trigger: trigger, start: 'top 86%', once: true }
         });
-        var pts = new THREE.Points(geo, mat);
-        scene.add(pts);
-        return pts;
       }
-      var dustA = makeDust(340, 0.012, 0.5, 1.15);   /* CHANGE-ME: particle counts */
-      var dustB = makeDust(46, 0.05, 0.16, 1.05);
-
-      function resize() {
-        var w = media.clientWidth, h = media.clientHeight;
-        renderer.setSize(w, h, false);
-        uniforms.uRes.value.set(w, h);
+      if (grp.dashed.length) {
+        gsap.to(grp.dashed, {
+          opacity: 1,
+          duration: 0.7,
+          delay: delayBase + 0.15,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: trigger, start: 'top 86%', once: true }
+        });
       }
-      resize(); addEventListener('resize', resize);
+    }
 
-      var running = true, inView = true;
-      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0 }).observe(media);
-      document.addEventListener('visibilitychange', function () { running = !document.hidden; });
-      addEventListener('scroll', function () {
-        var r = media.getBoundingClientRect();
-        uniforms.uScroll.value = Math.min(1, Math.max(0, -r.top / (r.height || 1)));
+    document.querySelectorAll('.spine-link svg').forEach(function (svg) {
+      animateVectorReveal(svg, svg, 0);
+    });
+
+    document.querySelectorAll('.today-cell').forEach(function (cell, idx) {
+      gsap.from(cell, {
+        y: 18, opacity: 0, duration: 0.58, delay: idx * 0.08, ease: 'power3.out', clearProps: 'transform',
+        scrollTrigger: { trigger: '.today-wrap', start: 'top 86%', once: true }
+      });
+      var vec = cell.querySelector('.draw-svg');
+      if (vec) animateVectorReveal(vec, '.today-wrap', 0.12 + idx * 0.08);
+    });
+
+    gsap.utils.toArray('.plate').forEach(function (plate) {
+      gsap.from(plate, {
+        y: 20, opacity: 0, duration: 0.62, ease: 'power3.out', clearProps: 'transform',
+        scrollTrigger: { trigger: plate, start: 'top 88%', once: true }
+      });
+      plate.querySelectorAll('.entry').forEach(function (entry, i) {
+        gsap.from(entry, {
+          y: 12, opacity: 0, duration: 0.48, delay: i * 0.05, ease: 'power3.out', clearProps: 'transform',
+          scrollTrigger: { trigger: plate, start: 'top 84%', once: true }
+        });
+        var vec = entry.querySelector('.draw-svg');
+        if (vec) animateVectorReveal(vec, plate, 0.08 + i * 0.06);
+      });
+    });
+
+    /* Subtle depth parallax on flagship SVG vector layer */
+    var flagVec = document.querySelector('.flagship .card-vec');
+    if (flagVec) {
+      gsap.to(flagVec, {
+        rotation: 28,
+        y: -14,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
+      });
+    }
+
+    /* Pointer parallax & specular sheen on pointer-fine devices */
+    if (finePointer) {
+      window.addEventListener('pointermove', function (ev) {
+        state.pointerX = (ev.clientX / window.innerWidth) * 2 - 1;
+        state.pointerY = (ev.clientY / window.innerHeight) * 2 - 1;
       }, { passive: true });
 
-      var clockT = new THREE.Clock();
-      (function loop() {
-        requestAnimationFrame(loop);
-        if (!running || !inView) return;
-        var t = clockT.getElapsedTime();
-        uniforms.uTime.value = t;
-        dustA.rotation.z = t * 0.008;
-        dustB.rotation.z = -t * 0.005;
-        dustA.position.y = Math.sin(t * 0.11) * 0.02;
-        dustB.position.y = Math.cos(t * 0.09) * 0.03;
-        renderer.render(scene, cam);
-      })();
-    } catch (e) { /* poster stays */ }
+      document.querySelectorAll('.topbar, .flagship, .plate, .today-cell').forEach(function (el) {
+        var setMX = gsap.quickTo(el, '--mx', { duration: 0.45, ease: 'power3.out', unit: '%' });
+        var setMY = gsap.quickTo(el, '--my', { duration: 0.45, ease: 'power3.out', unit: '%' });
+        el.addEventListener('pointermove', function (ev) {
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          setMX(((ev.clientX - r.left) / r.width) * 100);
+          setMY(((ev.clientY - r.top) / r.height) * 100);
+        });
+      });
+
+      document.querySelectorAll('.entry').forEach(function (entry) {
+        var sheen = { x: 120 };
+        var enter = function () {
+          entry.classList.add('sheen-on');
+          gsap.to(sheen, {
+            x: -20, duration: 0.72, ease: 'power3.out',
+            onUpdate: function () { entry.style.setProperty('--sheen-x', sheen.x.toFixed(1)); }
+          });
+        };
+        var leave = function () {
+          gsap.to(sheen, {
+            x: 120, duration: 0.58, ease: 'power2.out',
+            onUpdate: function () { entry.style.setProperty('--sheen-x', sheen.x.toFixed(1)); },
+            onComplete: function () { entry.classList.remove('sheen-on'); }
+          });
+        };
+        entry.addEventListener('pointerenter', enter);
+        entry.addEventListener('pointerleave', leave);
+        entry.addEventListener('focus', enter);
+        entry.addEventListener('blur', leave);
+      });
+    }
+
+    updateFstopReadout();
   }
 })();
-</script>
-
-<script type="module">
-/* ============================================================
-   ANIMATION PROTOTYPE 2026-12-23 · Anime.js 5.1.0 motion layer
-   ------------------------------------------------------------
-   What this layer does, in order:
-   1. Entrance: one timeline choreographs the ticker, the hero
-      eyebrow, the split headline lines, the gold rule drawing
-      itself in, the hero photograph settling, the flagship panel,
-      and the frame caption. One clock, not five keyframe clocks.
-   2. Scroll: the hero photograph parallaxes as it scrolls away,
-      plate headers settle in proportion to scroll travel, the
-      index rows stagger in plate by plate, and the gold progress
-      hairline is scrubbed by an eased scroll observer. The legacy
-      IntersectionObserver reveals and the CSS scroll-driven
-      animations stand down (see the two window flags below).
-   3. Micro-interactions: the glass light pool follows the pointer
-      through createAnimatable (it used to snap), and the gold
-      sheen sweep on each index row is retargeted through an
-      animatable and settles back with a spring on leave.
-      DNA note: hover never scales or moves a card on Northbrand
-      pages (DESIGN.md section 10), so the row hover stays a gold
-      sweep, now spring-settled, with no image scale.
-   4. Reduced motion: the gate in the head never adds .nb-anim for
-      reduced-motion visitors, and the scope below double-checks
-      its media query before building anything. Either way the
-      reduced path is the live page, complete and still.
-   Failure story: if the CDN import fails, the catch at the bottom
-   removes .nb-anim and every element returns to its final state.
-   The page never depends on this layer to be readable.
-   CHANGE-ME values are marked inline: durations, stagger steps,
-   parallax travel, spring stiffness, scroll thresholds.
-   ============================================================ */
-
-/* Only run when the head gate opted in (JS on, motion allowed). */
-if (window.__nbAnimGate) {
-  try {
-    /* Pinned 5.1.0, one ES module request. The per-module subpath
-       imports were tried first (about 41 KB gzipped across 43 small
-       files); one bundled request (about 46 KB gzipped) proved far
-       more reliable, and only the named exports below are used.
-       CHANGE-ME: the pinned version lives in this URL. */
-    const {
-      animate,
-      createTimeline,
-      createScope,
-      onScroll,
-      svg,
-      splitText,
-      createAnimatable,
-      stagger,
-      utils,
-      cubicBezier,
-      spring,
-    } = await import('https://cdn.jsdelivr.net/npm/animejs@5.1.0/+esm');
-
-    /* The watchdog already gave up and released the static page:
-       do not hijack elements the visitor can already see. (A throw,
-       not a return: module top level has no return. The catch below
-       recognises this one and stays quiet.) */
-    if (window.__nbAnimExpired) throw new Error('nb-expired');
-
-    const rootEl = document.documentElement;
-
-    /* Takeover: from here the layer is live. The watchdog stands
-       down, the CSS hands .reveal and .progress over, and the
-       legacy behaviour script stops driving both (its two flag
-       checks read these on every callback, so order is safe). */
-    window.__nbAnimLive = true;
-    clearTimeout(window.__nbAnimWatchdog);
-    rootEl.classList.add('nb-anim-live');
-    window.__nbAnimeReveals = true;
-    window.__nbAnimeProgress = true;
-    window.__nbAnimeGlass = true;
-
-    /* The house curves, DESIGN.md section 10, as Anime easings.
-       CHANGE-ME: retune the whole layer's feel here first. */
-    const easeOutStrong = cubicBezier(0.23, 1, 0.32, 1);
-    const easeInOutStrong = cubicBezier(0.77, 0, 0.175, 1);
-
-    /* Split after the display font lands, so the line breaks are
-       measured in Fraunces and never re-break mid-entrance. The
-       race keeps a slow font from stalling the whole layer. */
-    let fontTimer = 0;
-    await Promise.race([
-      document.fonts ? document.fonts.ready : Promise.resolve(),
-      new Promise((resolve) => { fontTimer = setTimeout(resolve, 1500); }),
-    ]);
-    clearTimeout(fontTimer);
-
-    const scope = createScope({
-      root: document.body,
-      mediaQueries: { reduceMotion: '(prefers-reduced-motion: reduce)' },
-      defaults: { ease: easeOutStrong },
-    }).add((self) => {
-      /* Reduced motion won the race after all (or changed live):
-         hand everything back to the static page and build nothing. */
-      if (self.matches.reduceMotion) {
-        rootEl.classList.remove('nb-anim', 'nb-anim-live');
-        window.__nbAnimeReveals = false;
-        window.__nbAnimeProgress = false;
-        window.__nbAnimeGlass = false;
-        return;
-      }
-
-      /* A live toggle back to full motion re-runs this constructor:
-         re-claim the hand-offs the reduced path gave back. */
-      rootEl.classList.add('nb-anim-live');
-      window.__nbAnimeReveals = true;
-      window.__nbAnimeProgress = true;
-      window.__nbAnimeGlass = true;
-
-      /* ---------- 1 · Entrance timeline ---------- */
-      const headline = document.querySelector('.hero h1');
-      const split = headline ? splitText(headline, { lines: { wrap: 'clip' } }) : null;
-      /* The gate CSS held the whole headline at opacity 0; the split
-         lines carry the motion now, so release the container. The
-         lines themselves start below their clip masks. */
-      if (headline) headline.style.opacity = '1';
-      const ruleLine = document.querySelector('.hero-rule line')
-        ? svg.createDrawable('.hero-rule line')
-        : null;
-
-      const entrance = createTimeline({ defaults: { ease: easeOutStrong } });
-      entrance
-        /* The photograph settles from a slight oversize across the
-           whole entrance. CHANGE-ME: start scale and duration. */
-        .add('.hero-media', { scale: [1.07, 1], duration: 1600, ease: easeInOutStrong }, 0)
-        /* The ticker fades down into place first, it sits highest.
-           CHANGE-ME: entrance delays step the sequence. */
-        .add('.ticker', { opacity: [0, 1], y: [-8, 0], duration: 500 }, 120)
-        .add('.hero .eyebrow', { opacity: [0, 1], y: [10, 0], duration: 520 }, 180);
-      /* Headline lines rise out of their masks, one after another.
-         Two library facts shape this code. Anime has no yPercent
-         (that is a GSAP name); a percentage y on the line is
-         relative to the line's own height, which is exactly the
-         mask travel needed. And splitText populates .lines
-         asynchronously (it waits for document.fonts.ready
-         internally), so at timeline-build time the array is still
-         empty and a timeline .add() finds no targets. addEffect is
-         the library's own hook: it runs the moment the split
-         lands, and again on any re-split. The stagger start holds
-         the lines to their entrance cue.
-         CHANGE-ME: entrance cue, line stagger, duration. */
-      if (split) {
-        split.addEffect((splitter) => animate(splitter.lines, {
-          y: ['115%', '0%'],
-          duration: 850,
-          delay: stagger(110, { start: 260 }),
-          ease: easeOutStrong,
-        }));
-      }
-      /* The gold rule draws itself in as an SVG stroke while its
-         container fades to its resting 0.85. */
-      entrance
-        .add('.hero-rule', { opacity: [0, 0.85], duration: 300 }, 620);
-      if (ruleLine) {
-        entrance.add(ruleLine, { draw: ['0 0', '0 1'], duration: 650, ease: easeInOutStrong }, 620);
-      }
-      entrance
-        .add('.flagship', { opacity: [0, 1], y: [26, 0], duration: 720 }, 800)
-        .add('.frame-note', { opacity: [0, 1], y: [10, 0], duration: 500 }, 1100);
-
-      /* ---------- 2 · Scroll-driven motion ---------- */
-      /* Hero parallax: the media layer drifts down slower than the
-         scroll as the hero leaves, scrubbed by the scroll position.
-         CHANGE-ME: travel in px (the CSS oversize above must cover
-         at least this much). */
-      animate('.hero-media', {
-        y: [0, 56],
-        ease: 'linear',
-        autoplay: onScroll({
-          container: document.body,
-          target: '.hero',
-          enter: 'start start',
-          leave: 'start end',
-          sync: true,
-        }),
-      });
-
-      /* Progress hairline: scrubbed across the whole page with an
-         eased catch-up, so the fill glides instead of stepping.
-         CHANGE-ME: sync value (true is exact, 0 to 1 eases the lag). */
-      animate('.progress', {
-        scaleX: [0, 1],
-        ease: 'linear',
-        autoplay: onScroll({
-          container: document.body,
-          target: document.body,
-          enter: 'start start',
-          leave: 'end end',
-          sync: 0.5,
-        }),
-      });
-
-      /* Plate headers settle as they travel up the viewport:
-         progress is the scroll position itself, not a trigger. */
-      document.querySelectorAll('.plate-head').forEach((head) => {
-        animate(head, {
-          y: [14, 0],
-          opacity: [0.35, 1],
-          ease: 'linear',
-          autoplay: onScroll({
-            container: document.body,
-            target: head,
-            enter: 'end start',
-            leave: '45% start',
-            sync: true,
-          }),
-        });
-      });
-
-      /* Reveals: the legacy system's look (rise 18px, blur 6px,
-         640ms, Ease Out Strong) on Anime's clock. Standalone blocks
-         play as they enter; each plate's rows stagger as one unit
-         when the plate enters. Start states are set inline at build
-         time, so nothing waits visible and then jumps.
-         CHANGE-ME: rise distance, blur, duration, row stagger. */
-      const revealFrom = { opacity: 0, y: 18, filter: 'blur(6px)' };
-      const revealTo = {
-        opacity: [0, 1],
-        y: [18, 0],
-        filter: ['blur(6px)', 'blur(0px)'],
-        duration: 640,
-        ease: easeOutStrong,
-      };
-      const revealObserver = (target) => onScroll({
-        container: document.body,
-        target,
-        enter: 'end-=10% start',
-        sync: 'play',
-        repeat: false, /* one-shot, like the legacy observer's unobserve */
-      });
-
-      document.querySelectorAll('.reveal').forEach((el) => {
-        if (el.classList.contains('plate') || el.classList.contains('entry')) return;
-        utils.set(el, revealFrom);
-        animate(el, { ...revealTo, autoplay: revealObserver(el) });
-      });
-      document.querySelectorAll('.plate.reveal').forEach((plate) => {
-        utils.set(plate, revealFrom);
-        animate(plate, { ...revealTo, autoplay: revealObserver(plate) });
-        const entries = plate.querySelectorAll('.entry.reveal');
-        if (entries.length) {
-          utils.set(entries, revealFrom);
-          animate(entries, {
-            ...revealTo,
-            delay: stagger(70),
-            autoplay: revealObserver(plate),
-          });
-        }
-      });
-
-      /* ---------- 3 · Micro-interactions ---------- */
-      /* The glass light pool, smoothed: each surface gets one
-         animatable for its specular position, so the light trails
-         the pointer softly instead of snapping to it. Pointer-fine
-         devices only, matching the legacy behaviour.
-         CHANGE-ME: follow duration (lower is tighter). */
-      if (window.matchMedia('(pointer: fine)').matches) {
-        /* One AbortController owns every listener in this section;
-           the cleanup returned at the bottom of this constructor
-           runs when the scope reverts (a live reduced-motion
-           toggle, for instance), so nothing double-registers. */
-        const micro = new AbortController();
-        const microSignal = { signal: micro.signal };
-        const liveTimers = new Set();
-        const later = (fn, ms) => {
-          const id = setTimeout(() => { liveTimers.delete(id); fn(); }, ms);
-          liveTimers.add(id);
-          return id;
-        };
-        const dropTimer = (id) => { clearTimeout(id); liveTimers.delete(id); };
-
-        document.querySelectorAll('.topbar, .flagship, .plate, .today-cell').forEach((el) => {
-          /* The unit lives in the animatable config and the setter
-             takes the raw number; a unit string here would snap
-             instead of tweening. */
-          const pool = createAnimatable(el, {
-            '--mx': { duration: 450, ease: easeOutStrong, unit: '%' },
-            '--my': { duration: 450, ease: easeOutStrong, unit: '%' },
-          });
-          el.addEventListener('pointermove', (ev) => {
-            const r = el.getBoundingClientRect();
-            if (!r.width || !r.height) return;
-            pool['--mx'](Math.round((ev.clientX - r.left) / r.width * 1000) / 10);
-            pool['--my'](Math.round((ev.clientY - r.top) / r.height * 1000) / 10);
-          }, microSignal);
-        });
-
-        /* The gold sheen sweep on each index row: one animatable
-           retargets the sweep position; entering runs it across,
-           leaving settles it home with a spring.
-           CHANGE-ME: sweep duration and the spring's bounce. */
-        document.querySelectorAll('.entry').forEach((entry) => {
-          const sheen = createAnimatable(entry, {
-            '--sheen-x': { duration: 900, ease: easeOutStrong },
-          });
-          let settleTimer = 0;
-          const sweepIn = () => {
-            dropTimer(settleTimer);
-            entry.classList.add('sheen-on');
-            sheen['--sheen-x'](-20);
-          };
-          const sweepHome = () => {
-            sheen['--sheen-x'](120, 700, spring({ bounce: 0.45 }));
-            /* Keep the sheen lit while the spring settles, then let
-               it go dark. The hold runs just past the spring's own
-               duration so the class never cuts the settle short.
-               CHANGE-ME: settle hold, ms. */
-            settleTimer = later(() => entry.classList.remove('sheen-on'), 720);
-          };
-          entry.addEventListener('pointerenter', sweepIn, microSignal);
-          entry.addEventListener('pointerleave', sweepHome, microSignal);
-          entry.addEventListener('focus', sweepIn, microSignal);
-          entry.addEventListener('blur', sweepHome, microSignal);
-        });
-
-        /* Scope cleanup: the scope calls this when it reverts. */
-        return () => {
-          micro.abort();
-          liveTimers.forEach((id) => clearTimeout(id));
-          liveTimers.clear();
-        };
-      }
-    });
-  } catch (err) {
-    /* The library did not load or the build failed: return the page
-       to its static self. Nothing here may ever cost the content. */
-    if (!err || err.message !== 'nb-expired') {
-      console.error('Anime layer failed, page stays static: ' + (err && err.stack || err));
-    }
-    document.documentElement.classList.remove('nb-anim', 'nb-anim-live');
-    window.__nbAnimeReveals = false;
-    window.__nbAnimeProgress = false;
-    window.__nbAnimeGlass = false;
-  }
-}
 </script>
 </body>
 </html>
